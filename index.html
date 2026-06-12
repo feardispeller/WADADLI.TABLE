@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Wadadli Table — What's cooking this week in Antigua</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="%230E2A1C"/><path fill="%23FFB42E" d="M50 40 C39 40 32 51 32 64 C32 77 40 88 50 88 C60 88 68 77 68 64 C68 51 61 40 50 40 Z"/><path fill="%23FFB42E" d="M50 41 L39 20 L48 29 L50 12 L52 29 L61 20 Z"/></svg>'>meta name="description" content="Small-batch food drops from Antigua's best home cooks. Preorder, pick up, eat well.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Spline+Sans+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+/* ================= TOKENS ================= */
+:root{
+  --leaf-deep:#0E2A1C;
+  --leaf:#16402B;
+  --leaf-soft:#1E4F36;
+  --bone:#F2F1E8;
+  --card:#FFFFFF;
+  --ink:#14201A;
+  --ink-60:rgba(20,32,26,.62);
+  --ink-40:rgba(20,32,26,.42);
+  --cream:#F7EFD9;
+  --mango:#FFB42E;
+  --mango-deep:#D98A06;
+  --flame:#E2502B;
+  --hibiscus:#C84A6B;
+  --moss:#64755F;
+  --line:#E1DECC;
+  --line-dark:rgba(247,239,217,.16);
+  --ok:#2E7D4F;
+  --r-lg:22px; --r-md:16px; --r-sm:10px;
+  --font-display:'Young Serif', Georgia, 'Times New Roman', serif;
+  --font-body:'Hanken Grotesk', -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:'Spline Sans Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --shadow-card:0 1px 2px rgba(20,32,26,.05), 0 10px 30px -12px rgba(20,32,26,.18);
+  --shadow-pop:0 24px 60px -18px rgba(14,42,28,.45);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  background:var(--bone);
+  color:var(--ink);
+  font-size:16.5px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img,svg,canvas{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+::selection{background:var(--mango);color:var(--ink)}
+:focus-visible{outline:3px solid var(--mango);outline-offset:2px;border-radius:6px}
+
+h1,h2,h3,.display{font-family:var(--font-display);font-weight:400;line-height:1.12;letter-spacing:-.01em}
+.mono{font-family:var(--font-mono)}
+
+/* ================= APP SHELL ================= */
+#app{min-height:100svh;display:flex;flex-direction:column}
+.view{width:100%;flex:1}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding:0 20px}
+.wrap-wide{width:100%;max-width:1020px;margin:0 auto;padding:0 20px}
+
+/* ================= HEADER ================= */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(14,42,28,.86);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  color:var(--cream);
+  border-bottom:1px solid var(--line-dark);
+}
+header.site .bar{max-width:1020px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:1.18rem;letter-spacing:.005em;cursor:pointer;background:none;border:none;color:var(--cream)}
+.brand .pot{width:30px;height:30px;flex:none}
+.brand small{display:block;font-family:var(--font-body);font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--mango);line-height:1;margin-top:2px}
+.hdr-actions{display:flex;align-items:center;gap:8px}
+.hdr-link{font-weight:700;font-size:.82rem;letter-spacing:.04em;padding:10px 14px;border-radius:999px;color:var(--cream);background:rgba(247,239,217,.08);border:1px solid var(--line-dark)}
+.hdr-link:hover{background:rgba(247,239,217,.16)}
+.role-tag{font-family:var(--font-mono);font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mango);padding:6px 10px;border:1px dashed rgba(255,180,46,.5);border-radius:999px}
+
+/* ================= HERO ================= */
+.hero{position:relative;background:var(--leaf-deep);color:var(--cream);overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 80% -10%, rgba(255,180,46,.14), transparent 55%), radial-gradient(90% 70% at 5% 110%, rgba(200,74,107,.12), transparent 60%);pointer-events:none}
+#fireflies{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-inner{position:relative;z-index:2;max-width:1020px;margin:0 auto;padding:66px 20px 56px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.72rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--mango);margin-bottom:22px}
+.hero-eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--mango);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.7)}}
+.hero h1{font-size:clamp(2.5rem,8.4vw,4.6rem);max-width:13ch}
+.hero h1 .hl{color:var(--mango);font-style:italic;position:relative;white-space:nowrap}
+.hero h1 .hl svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.34em;overflow:visible}
+.hero h1 .hl svg path{stroke:var(--flame);stroke-width:7;fill:none;stroke-linecap:round}
+.hero p.lede{margin-top:20px;font-size:clamp(1rem,2.6vw,1.18rem);max-width:46ch;color:rgba(247,239,217,.82)}
+.hero-cta{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+.hero-meta{margin-top:42px;display:flex;gap:26px;flex-wrap:wrap}
+.hero-meta div{font-size:.8rem;color:rgba(247,239,217,.66)}
+.hero-meta b{display:block;font-family:var(--font-mono);font-size:1.05rem;color:var(--cream);font-weight:600}
+
+/* marquee */
+.marquee{background:var(--mango);color:var(--ink);overflow:hidden;border-top:1px solid rgba(20,32,26,.2);position:relative;z-index:2}
+.marquee .track{display:flex;gap:0;width:max-content;padding:11px 0;will-change:transform;animation:slide 26s linear infinite}
+.marquee span{font-family:var(--font-mono);font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;padding:0 14px;display:flex;align-items:center;gap:14px}
+.marquee span::after{content:"✶";font-size:.7rem}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ================= BUTTONS ================= */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:.95rem;letter-spacing:.015em;padding:15px 26px;border-radius:999px;min-height:52px;transition:transform .15s ease, box-shadow .2s ease, background .2s ease;text-decoration:none;user-select:none}
+.btn:active{transform:scale(.97)}
+.btn-mango{background:var(--mango);color:var(--ink);box-shadow:0 10px 26px -10px rgba(255,180,46,.65)}
+.btn-mango:hover{background:#FFC254}
+.btn-ghost-cream{background:transparent;color:var(--cream);border:1.5px solid rgba(247,239,217,.35)}
+.btn-ghost-cream:hover{border-color:var(--cream)}
+.btn-leaf{background:var(--leaf);color:var(--cream)}
+.btn-leaf:hover{background:var(--leaf-soft)}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink-40)}
+.btn-block{width:100%}
+.btn-sm{min-height:42px;padding:9px 16px;font-size:.84rem}
+.btn-wa{background:#25D366;color:#073B1C}
+.btn-wa:hover{background:#3BE07A}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+
+/* ================= SECTIONS ================= */
+section.block{padding:54px 0 18px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:6px}
+.eyebrow{font-size:.7rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--mango-deep);display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--mango-deep);border-radius:2px}
+.sec-head h2{font-size:clamp(1.7rem,5.4vw,2.3rem)}
+.sec-sub{color:var(--ink-60);max-width:52ch;margin-top:8px}
+
+/* ================= TICKET CARD (signature) ================= */
+.drops-grid{display:grid;gap:26px;padding:26px 0 30px}
+@media(min-width:760px){.drops-grid{grid-template-columns:1fr 1fr}}
+.ticket{
+  background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow-card);
+  overflow:hidden;position:relative;display:flex;flex-direction:column;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+@media(hover:hover){.ticket:hover{transform:translateY(-5px);box-shadow:var(--shadow-pop)}}
+.ticket .art{position:relative;aspect-ratio:16/10;overflow:hidden}
+.ticket .art .plate-scene{position:absolute;inset:0}
+.ticket .stamp{
+  position:absolute;top:14px;left:14px;z-index:3;background:var(--cream);color:var(--ink);
+  border-radius:12px;padding:8px 12px;text-align:center;box-shadow:0 6px 18px -6px rgba(20,32,26,.4);
+  transform:rotate(-4deg);border:1.5px solid var(--ink);
+}
+.ticket .stamp b{display:block;font-family:var(--font-display);font-size:1.3rem;line-height:1}
+.ticket .stamp small{font-size:.6rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.badge{position:absolute;top:16px;right:14px;z-index:3;font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:7px 11px;border-radius:999px}
+.badge.closing{background:var(--flame);color:#FFF3E8;animation:pulse 2s infinite}
+.badge.open{background:rgba(247,239,217,.92);color:var(--leaf)}
+.badge.soldout{background:var(--ink);color:var(--cream)}
+.badge.done{background:rgba(247,239,217,.92);color:var(--ink-60)}
+.ticket .body{padding:20px 20px 22px;position:relative}
+/* perforation */
+.ticket .body::before{
+  content:"";position:absolute;top:0;left:18px;right:18px;height:0;
+  border-top:2px dashed var(--line);
+}
+.ticket .body::after,.ticket .body .notch{content:"";position:absolute;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--bone)}
+.ticket .body::after{left:-11px}
+.ticket .body .notch{right:-11px}
+.chef-chip{display:flex;align-items:center;gap:10px;margin:14px 0 8px}
+.avatar{width:36px;height:36px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:.95rem;color:var(--cream);border:2px solid var(--card);box-shadow:0 2px 8px rgba(20,32,26,.2)}
+.chef-chip .who small{display:block;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-40)}
+.chef-chip .who b{font-weight:700;font-size:.92rem}
+.ticket h3{font-size:1.45rem;margin-top:2px}
+.ticket .menu-peek{color:var(--ink-60);font-size:.9rem;margin-top:6px}
+.ticket .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fact{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;background:var(--bone);border:1px solid var(--line);padding:7px 11px;border-radius:999px;color:var(--ink-60)}
+.fact.hot{background:#FCEAE2;border-color:#F3C9B8;color:var(--flame)}
+.meter{margin-top:16px}
+.meter .row{display:flex;justify-content:space-between;font-size:.76rem;font-weight:700;margin-bottom:6px}
+.meter .row .left{color:var(--ink-60)}
+.meter .row .pct{font-family:var(--font-mono);color:var(--mango-deep)}
+.meter .track{height:8px;background:var(--bone);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.meter .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--mango),var(--mango-deep));width:0%}
+.meter.low .fill{background:linear-gradient(90deg,var(--flame),#B33415)}
+.ticket .cta-row{margin-top:18px}
+
+/* ================= PLATE ART ================= */
+.plate-scene{display:flex;align-items:center;justify-content:center;position:relative}
+.plate-scene .cloth{position:absolute;inset:0}
+.plate{position:relative;width:62%;aspect-ratio:1;border-radius:50%;box-shadow:0 22px 40px -14px rgba(20,32,26,.5), inset 0 -8px 18px rgba(20,32,26,.18), inset 0 6px 14px rgba(255,255,255,.5);background:radial-gradient(circle at 38% 32%, #FFFFFF, #EFEAD8 70%, #E0D9C2)}
+.plate .food{position:absolute;inset:13%;border-radius:50%;box-shadow:inset 0 -10px 22px rgba(20,32,26,.35), inset 0 8px 16px rgba(255,255,255,.25), 0 4px 12px rgba(20,32,26,.25)}
+.plate .gloss{position:absolute;inset:13%;border-radius:50%;background:radial-gradient(circle at 32% 24%, rgba(255,255,255,.5), transparent 42%)}
+.steam{position:absolute;left:50%;top:6%;transform:translateX(-50%);width:40%;opacity:.85}
+.steam path{fill:none;stroke:rgba(255,255,255,.75);stroke-width:5;stroke-linecap:round;stroke-dasharray:60 200}
+.steam path{animation:rise 4.2s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.3s}
+.steam path:nth-child(3){animation-delay:2.5s}
+@keyframes rise{0%{stroke-dashoffset:230;opacity:0}25%{opacity:.9}100%{stroke-dashoffset:0;opacity:0}}
+.plate-mini{width:64px;height:64px;border-radius:18px;flex:none;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(20,32,26,.08)}
+.plate-mini .food{position:absolute;inset:16%;border-radius:50%;box-shadow:inset 0 -5px 10px rgba(20,32,26,.3)}
+
+/* ================= DROP DETAIL ================= */
+.drop-hero{position:relative;background:var(--leaf-deep);overflow:hidden}
+.drop-hero .plate-scene{aspect-ratio:16/9;max-height:330px;width:100%}
+.drop-hero .back{position:absolute;top:16px;left:16px;z-index:4}
+.btn-back{display:inline-flex;align-items:center;gap:7px;background:rgba(14,42,28,.7);color:var(--cream);border:1px solid var(--line-dark);border-radius:999px;padding:10px 16px;font-weight:700;font-size:.84rem;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.drop-head{padding:24px 0 6px}
+.drop-head h1{font-size:clamp(1.9rem,6.6vw,2.6rem)}
+.status-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pill{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:.72rem;font-weight:700;letter-spacing:.06em;padding:8px 13px;border-radius:999px}
+.pill.timer{background:var(--ink);color:var(--mango)}
+.pill.timer.urgent{background:var(--flame);color:#FFF3E8}
+.pill.closed{background:var(--line);color:var(--ink-60)}
+.pill.sold{background:var(--ink);color:var(--cream)}
+.info-card{background:var(--card);border-radius:var(--r-md);box-shadow:var(--shadow-card);padding:18px;margin-top:18px}
+.info-card .ic-row{display:flex;gap:13px;padding:10px 0;border-bottom:1px dashed var(--line);align-items:flex-start}
+.info-card .ic-row:last-child{border-bottom:none;padding-bottom:2px}
+.info-card .ic-row:first-child{padding-top:2px}
+.ic-ico{width:38px;height:38px;border-radius:12px;background:var(--bone);display:flex;align-items:center;justify-content:center;flex:none;font-size:1.05rem}
+.ic-row small{display:block;font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-40)}
+.ic-row b{font-weight:700;font-size:.95rem}
+.ic-row .sub{font-size:.82rem;color:var(--ink-60)}
+.menu-list{display:flex;flex-direction:column;gap:14px;padding:20px 0 120px}
+.dish{background:var(--card);border-radius:var(--r-md);box-shadow:var(--shadow-card);padding:16px;display:flex;gap:14px;align-items:flex-start;transition:box-shadow .2s}
+.dish.in-cart{box-shadow:0 0 0 2px var(--mango), var(--shadow-card)}
+.dish.out{opacity:.55}
+.dish .d-main{flex:1;min-width:0}
+.dish h4{font-family:var(--font-body);font-weight:800;font-size:1.02rem}
+.dish .d-desc{font-size:.84rem;color:var(--ink-60);margin-top:3px}
+.dish .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tag{font-size:.64rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:var(--bone);color:var(--moss);border:1px solid var(--line)}
+.tag.allergen{color:var(--hibiscus);background:#FBEDF1;border-color:#F0CFDA}
+.dish .d-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:10px;flex-wrap:wrap}
+.price{font-family:var(--font-mono);font-weight:700;font-size:1.02rem}
+.left-note{font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mango-deep)}
+.left-note.low{color:var(--flame)}
+.left-note.none{color:var(--ink-40)}
+.stepper{display:flex;align-items:center;gap:0;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--bone)}
+.stepper button{width:46px;height:46px;font-size:1.3rem;font-weight:800;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.stepper button:hover{background:var(--line)}
+.stepper button:disabled{opacity:.3}
+.stepper .qty{width:40px;text-align:center;font-family:var(--font-mono);font-weight:700;font-size:1.05rem}
+.orderbar{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(242,241,232,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.orderbar.show{transform:translateY(0)}
+.orderbar .inner{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.orderbar .sum{flex:1}
+.orderbar .sum small{display:block;font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-40)}
+.orderbar .sum b{font-family:var(--font-mono);font-size:1.25rem}
+
+/* ================= FORMS / CHECKOUT ================= */
+.form-page{padding:26px 0 60px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-60);margin-bottom:8px}
+.field input[type=text],.field input[type=tel],.field select,.field textarea{
+  width:100%;min-height:54px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-size:1rem;font-weight:600;transition:border .15s}
+.field input:focus,.field select:focus{border-color:var(--mango-deep);outline:none}
+.field .hint{font-size:.78rem;color:var(--ink-40);margin-top:6px}
+.field .err{display:none;font-size:.8rem;font-weight:700;color:var(--flame);margin-top:6px}
+.field.invalid input{border-color:var(--flame)}
+.field.invalid .err{display:block}
+.radio-cards{display:grid;gap:10px}
+.radio-card{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;cursor:pointer;transition:border .15s, box-shadow .15s;font-weight:700}
+.radio-card input{accent-color:var(--mango-deep);width:20px;height:20px;flex:none}
+.radio-card.sel{border-color:var(--mango-deep);box-shadow:0 0 0 1px var(--mango-deep)}
+.radio-card small{display:block;font-weight:500;font-size:.8rem;color:var(--ink-60)}
+.summary-box{background:var(--leaf-deep);color:var(--cream);border-radius:var(--r-md);padding:18px;margin-bottom:24px}
+.summary-box .s-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:.92rem}
+.summary-box .s-row .n{color:rgba(247,239,217,.75)}
+.summary-box .s-row.total{border-top:1px dashed var(--line-dark);margin-top:8px;padding-top:12px;font-family:var(--font-mono);font-size:1.1rem;font-weight:700}
+.summary-box .s-row.total .n{color:var(--mango)}
+
+/* ================= CONFIRMATION TICKET ================= */
+.confirm-wrap{padding:30px 0 60px}
+.confetti-note{text-align:center;margin-bottom:18px}
+.confetti-note .big{font-size:2.4rem}
+.confirm-ticket{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow-pop);overflow:hidden;position:relative}
+.ct-top{background:var(--leaf-deep);color:var(--cream);padding:24px 22px;text-align:center;position:relative}
+.ct-top .ct-brand{font-family:var(--font-display);font-size:1.05rem;letter-spacing:.02em;color:var(--mango)}
+.ct-top h2{font-size:1.5rem;margin-top:6px}
+.ct-code{margin-top:16px;display:inline-block;background:rgba(247,239,217,.1);border:1.5px dashed rgba(255,180,46,.55);border-radius:14px;padding:12px 22px}
+.ct-code small{display:block;font-size:.62rem;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:rgba(247,239,217,.6)}
+.ct-code b{font-family:var(--font-mono);font-size:1.9rem;letter-spacing:.14em;color:var(--mango)}
+.ct-perf{position:relative;height:0;border-top:2px dashed var(--line)}
+.ct-perf::before,.ct-perf::after{content:"";position:absolute;top:-12px;width:24px;height:24px;border-radius:50%;background:var(--bone)}
+.ct-perf::before{left:-12px}.ct-perf::after{right:-12px}
+.ct-body{padding:22px}
+.ct-rows .s-row{display:flex;justify-content:space-between;padding:7px 0;font-size:.95rem}
+.ct-rows .s-row .n{color:var(--ink-60)}
+.ct-rows .s-row.total{border-top:1px dashed var(--line);margin-top:6px;padding-top:13px;font-family:var(--font-mono);font-weight:700;font-size:1.12rem}
+.ct-pay{margin-top:6px;display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:.04em;padding:8px 13px;border-radius:999px}
+.ct-pay.cash{background:#FFF4DC;color:var(--mango-deep);border:1px solid #F2DBA6}
+.ct-pay.paid{background:#E3F2E9;color:var(--ok);border:1px solid #BFE0CD}
+.ct-pickup{margin-top:18px;background:var(--bone);border-radius:14px;padding:16px;border:1px solid var(--line)}
+.ct-pickup b{display:block;font-size:1rem}
+.ct-pickup .sub{font-size:.85rem;color:var(--ink-60);margin-top:2px}
+.barcode{margin:20px auto 4px;height:44px;width:78%;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 9px,transparent 9px 11px,var(--ink) 11px 12px,transparent 12px 16px)}
+.ct-foot{text-align:center;font-size:.74rem;color:var(--ink-40);padding:0 22px 22px}
+.confirm-actions{display:grid;gap:10px;margin-top:22px}
+.screenshot-hint{text-align:center;font-size:.82rem;color:var(--ink-60);margin-top:14px}
+
+/* ================= DASHBOARDS ================= */
+.dash{padding:30px 0 80px}
+.dash-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.dash-head h1{font-size:clamp(1.7rem,5.5vw,2.3rem)}
+.dash-head .sub{color:var(--ink-60);margin-top:6px;font-size:.95rem}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:26px}
+@media(min-width:760px){.stat-grid{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--card);border-radius:var(--r-md);box-shadow:var(--shadow-card);padding:16px}
+.stat small{display:block;font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-40)}
+.stat b{display:block;font-family:var(--font-mono);font-size:1.65rem;font-weight:700;margin-top:6px}
+.stat.accent{background:var(--leaf-deep);color:var(--cream)}
+.stat.accent small{color:rgba(247,239,217,.55)}
+.stat.accent b{color:var(--mango)}
+.panel{background:var(--card);border-radius:var(--r-md);box-shadow:var(--shadow-card);padding:20px;margin-bottom:20px}
+.panel>h3{font-family:var(--font-body);font-weight:800;font-size:1.02rem;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.panel>h3 .count{font-family:var(--font-mono);font-size:.78rem;color:var(--ink-40);font-weight:600}
+.prep-row{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.prep-row:last-child{border-bottom:none}
+.prep-row .pr-name{flex:1;font-weight:700}
+.prep-row .pr-name small{display:block;font-weight:500;font-size:.78rem;color:var(--ink-40)}
+.prep-num{font-family:var(--font-mono);font-size:1.9rem;font-weight:700;color:var(--leaf);min-width:54px;text-align:right}
+.prep-num small{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-40);display:block;text-align:right;font-weight:600}
+.pick-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+.pick-row:last-child{border-bottom:none}
+.pick-row .who{flex:1;min-width:150px}
+.pick-row .who b{font-weight:800}
+.pick-row .who .mono{font-size:.74rem;color:var(--ink-40)}
+.pick-row .items{font-size:.82rem;color:var(--ink-60);flex-basis:100%;order:3}
+@media(min-width:700px){.pick-row .items{flex-basis:auto;order:0;flex:1.4}}
+.chip{font-size:.66rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.chip.cash{background:#FFF4DC;color:var(--mango-deep)}
+.chip.paid{background:#E3F2E9;color:var(--ok)}
+.chip.await{background:#FBEDF1;color:var(--hibiscus)}
+.chip.collected{background:var(--leaf);color:var(--cream)}
+.chip.noshow{background:var(--ink);color:var(--cream)}
+.chip.cancelled{background:var(--line);color:var(--ink-60);text-decoration:line-through}
+.chip.ready{background:#FFF4DC;color:var(--mango-deep)}
+.row-actions{display:flex;gap:6px}
+.mini-btn{font-size:.72rem;font-weight:800;padding:9px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--bone);transition:all .15s;min-height:38px}
+.mini-btn:hover{border-color:var(--ink-40)}
+.mini-btn.go{background:var(--leaf);border-color:var(--leaf);color:var(--cream)}
+.mini-btn.warn{color:var(--flame);border-color:#F3C9B8}
+.window-group{margin-top:8px}
+.window-label{font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mango-deep);padding:10px 0 2px;display:flex;align-items:center;gap:8px}
+.window-label::after{content:"";flex:1;height:1px;background:var(--line)}
+.tabs{display:flex;gap:6px;background:var(--card);border-radius:999px;padding:5px;box-shadow:var(--shadow-card);margin-bottom:22px;overflow-x:auto}
+.tab{flex:1;min-height:44px;border-radius:999px;font-weight:800;font-size:.84rem;white-space:nowrap;padding:0 16px;color:var(--ink-60);transition:all .2s}
+.tab.on{background:var(--leaf-deep);color:var(--cream)}
+.qty-edit{display:flex;align-items:center;gap:6px}
+.qty-edit button{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);font-weight:800;background:var(--bone)}
+.qty-edit button:disabled{opacity:.3}
+.qty-edit .v{font-family:var(--font-mono);font-weight:700;min-width:30px;text-align:center}
+.settle-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+@media(min-width:700px){.settle-grid{grid-template-columns:repeat(4,1fr)}}
+.settle-cell{background:var(--bone);border:1px solid var(--line);border-radius:12px;padding:12px}
+.settle-cell small{display:block;font-size:.62rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-40)}
+.settle-cell b{font-family:var(--font-mono);font-size:1.1rem}
+.drop-admin-row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+.drop-admin-row:last-child{border-bottom:none}
+.drop-admin-row .t{flex:1;min-width:170px}
+.drop-admin-row .t b{font-weight:800}
+.drop-admin-row .t small{display:block;font-size:.76rem;color:var(--ink-40)}
+
+/* ================= MODAL / TOAST ================= */
+.modal-veil{position:fixed;inset:0;background:rgba(14,42,28,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:90;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal-veil.open{opacity:1;pointer-events:auto}
+@media(min-width:700px){.modal-veil{align-items:center}}
+.modal{background:var(--bone);width:100%;max-width:560px;max-height:88svh;overflow-y:auto;border-radius:24px 24px 0 0;padding:24px 20px 34px;transform:translateY(40px);transition:transform .3s cubic-bezier(.2,.9,.3,1)}
+@media(min-width:700px){.modal{border-radius:24px;padding:28px}}
+.modal-veil.open .modal{transform:translateY(0)}
+.modal h3{font-size:1.4rem;margin-bottom:16px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);z-index:120;background:var(--ink);color:var(--cream);font-weight:700;font-size:.9rem;padding:14px 22px;border-radius:999px;box-shadow:var(--shadow-pop);transition:transform .35s cubic-bezier(.2,.9,.3,1);max-width:90vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+
+/* ================= CHEF PROFILE STRIP ================= */
+.chefs-strip{display:grid;gap:14px;padding:22px 0 36px}
+@media(min-width:760px){.chefs-strip{grid-template-columns:repeat(3,1fr)}}
+.chef-card{background:var(--card);border-radius:var(--r-md);box-shadow:var(--shadow-card);padding:20px;display:flex;gap:14px;align-items:flex-start}
+.chef-card .avatar{width:54px;height:54px;font-size:1.3rem}
+.chef-card b{font-weight:800}
+.chef-card small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mango-deep);margin-bottom:2px}
+.chef-card p{font-size:.84rem;color:var(--ink-60);margin-top:5px}
+
+/* ================= HOW IT WORKS ================= */
+.how{background:var(--leaf-deep);color:var(--cream);margin-top:46px;padding:56px 0 64px;position:relative;overflow:hidden}
+.how::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 90% 0%, rgba(255,180,46,.1), transparent 60%)}
+.how .wrap-wide{position:relative}
+.how h2{font-size:clamp(1.7rem,5.4vw,2.3rem);color:var(--cream)}
+.how-grid{display:grid;gap:14px;margin-top:28px}
+@media(min-width:760px){.how-grid{grid-template-columns:repeat(3,1fr)}}
+.how-step{background:rgba(247,239,217,.06);border:1px solid var(--line-dark);border-radius:var(--r-md);padding:22px}
+.how-step .ico{font-size:1.7rem}
+.how-step b{display:block;font-family:var(--font-display);font-size:1.15rem;margin:12px 0 6px}
+.how-step p{font-size:.88rem;color:rgba(247,239,217,.72)}
+
+/* ================= FOOTER ================= */
+footer.site{background:var(--leaf-deep);color:rgba(247,239,217,.6);padding:34px 0 110px;border-top:1px solid var(--line-dark);font-size:.82rem}
+footer .wrap-wide{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .f-brand{font-family:var(--font-display);font-size:1.2rem;color:var(--cream)}
+footer .f-brand small{display:block;font-family:var(--font-body);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mango);margin-top:3px}
+
+/* demo role switcher */
+.demo-pill{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:80;background:var(--ink);border-radius:999px;padding:5px;display:flex;gap:3px;box-shadow:var(--shadow-pop);border:1px solid rgba(247,239,217,.15)}
+.demo-pill .lbl{font-size:.58rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,239,217,.45);display:flex;align-items:center;padding:0 8px 0 12px}
+.demo-pill button{font-size:.74rem;font-weight:800;color:rgba(247,239,217,.65);padding:9px 14px;border-radius:999px;min-height:38px;transition:all .2s}
+.demo-pill button.on{background:var(--mango);color:var(--ink)}
+.view-with-orderbar .demo-pill{display:none}
+
+.empty{padding:26px;text-align:center;color:var(--ink-40);font-size:.9rem}
+.note-soft{font-size:.78rem;color:var(--ink-40);margin-top:10px}
+hr.soft{border:none;border-top:1px dashed var(--line);margin:18px 0}
+
+
+/* ================= CALM UI: ACCORDIONS & GUIDED STEPS ================= */
+details.acc{background:var(--card);border-radius:var(--r-md);box-shadow:var(--shadow-card);margin-top:16px;overflow:hidden}
+details.acc>summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800;font-size:.95rem;user-select:none}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary .sum-sub{font-weight:600;font-size:.78rem;color:var(--ink-40);flex:1;text-align:right}
+details.acc>summary .chev{transition:transform .25s;color:var(--ink-40);flex:none}
+details.acc[open]>summary .chev{transform:rotate(180deg)}
+details.acc .acc-body{padding:2px 18px 16px}
+details.win{box-shadow:none;border:1px dashed var(--line);margin-top:10px}
+details.win>summary{padding:13px 14px;font-size:.88rem}
+details.win .acc-body{padding:0 14px 8px}
+.stepblock{position:relative;transition:opacity .35s}
+.stepblock .step-tag{display:flex;align-items:center;gap:10px;margin:22px 0 10px}
+.stepblock .step-tag .n{width:26px;height:26px;border-radius:50%;background:var(--leaf);color:var(--cream);font-family:var(--font-display);font-size:.85rem;display:flex;align-items:center;justify-content:center;flex:none}
+.stepblock .step-tag b{font-size:.95rem}
+.stepblock.locked{opacity:.35;pointer-events:none}
+.stepblock.locked .step-tag .n{background:var(--line);color:var(--ink-40)}
+
+/* ================= V3: RUNNERS / PRICING ================= */
+.via-banner{background:var(--leaf-deep);color:var(--cream);border-radius:var(--r-md);padding:14px 16px;margin-top:16px;display:flex;gap:12px;align-items:center;font-size:.9rem}
+.via-banner b{color:var(--mango)}
+.radio-card.is-runner small{color:var(--mango-deep);font-weight:700}
+.radio-card.full{opacity:.5;cursor:not-allowed}
+.chip.via{background:#E7F0EA;color:var(--leaf)}
+.tier-chip{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--mango);color:var(--ink)}
+.tier-chip.t0{background:var(--bone);border:1px solid var(--line);color:var(--ink-60)}
+.tier-chip.t2{background:var(--leaf);color:var(--cream)}
+.earn-big{font-family:var(--font-mono);font-size:1.6rem;font-weight:700;color:var(--leaf)}
+.share-blurb{background:var(--bone);border:1.5px dashed var(--line);border-radius:12px;padding:14px;font-size:.88rem;color:var(--ink-60);margin:10px 0}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc-bar{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:12px 0 8px;border:1px solid var(--line)}
+.calc-bar div{height:100%}
+.calc-row{display:flex;justify-content:space-between;font-size:.85rem;padding:5px 0;border-bottom:1px dashed var(--line)}
+.calc-row:last-child{border-bottom:none}
+.calc-row .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px}
+.calc-keep{font-weight:800;color:var(--leaf)}
+.calc-warn{background:#FCEAE2;color:var(--flame);border-radius:10px;padding:10px 13px;font-size:.82rem;font-weight:700;margin-top:10px}
+.calc-price{font-family:var(--font-mono);font-size:2rem;font-weight:700;color:var(--leaf)}
+.mode-pill{display:flex;gap:4px;background:var(--bone);border-radius:999px;padding:4px;border:1px solid var(--line);margin-bottom:14px}
+.mode-pill button{flex:1;border-radius:999px;font-weight:800;font-size:.78rem;min-height:36px;color:var(--ink-60)}
+.mode-pill button.on{background:var(--leaf);color:var(--cream)}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="site">
+    <div class="bar">
+      <button class="brand" onclick="go('home')" aria-label="Wadadli Table home">
+        <svg class="pot" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <g stroke="#F7EFD9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M50 36 C38 36 30 49 30 64 C30 79 39 90 50 90 C61 90 70 79 70 64 C70 49 62 36 50 36 Z"/>
+            <g stroke-width="4.5"><path d="M37 46 L65 80"/><path d="M32 59 L57 87"/><path d="M63 46 L35 80"/><path d="M68 59 L43 87"/></g>
+          </g>
+          <g stroke="#FFB42E" stroke-width="7" stroke-linecap="round" fill="none">
+            <path d="M50 35 C46 26 41 20 34 16"/><path d="M50 35 C50 24 50 16 50 9"/><path d="M50 35 C54 26 59 20 66 16"/>
+          </g>
+        </svg>
+        <span>Wadadli Table<small>Antigua</small></span>
+      </button>
+      <div class="hdr-actions" id="hdrActions"></div>
+    </div>
+  </header>
+  <main class="view" id="view" aria-live="polite"></main>
+  <footer class="site">
+    <div class="wrap-wide">
+      <div class="f-brand">Wadadli Table<small>Made in Antigua</small></div>
+      <div>Small-batch food drops · Pickup only · EC$ · Antigua time (AST)<br>Questions? Message us on WhatsApp — we reply fast.</div>
+    </div>
+  </footer>
+</div>
+
+<div class="orderbar" id="orderbar">
+  <div class="inner">
+    <div class="sum"><small>Your order</small><b id="obTotal">EC$0</b></div>
+    <button class="btn btn-mango" onclick="go('checkout')">Continue →</button>
+  </div>
+</div>
+
+<div class="modal-veil" id="modalVeil" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalBox" role="dialog" aria-modal="true"></div>
+</div>
+<div id="toast" role="status"></div>
+
+<div class="demo-pill" id="demoPill" aria-label="Demo role switcher">
+  <span class="lbl">Demo</span>
+  <button data-role="customer" class="on" onclick="setRole('customer')">Customer</button>
+  <button data-role="chef" onclick="setRole('chef')">Chef</button>
+  <button data-role="runner" onclick="setRole('runner')">Runner</button>
+  <button data-role="operator" onclick="setRole('operator')">Operator</button>
+</div>
+
+<script>
+/* =====================================================
+   PEPPERPOT — single-file demo build
+   In-memory store stands in for the backend.
+   ===================================================== */
+const NOW = Date.now();
+const H = 3600e3, D = 24*H;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- palettes for plate art ---------- */
+const FOODS = {
+  curry:   ['#8C4A17','#B5651D','#5C2E0B'],
+  channa:  ['#C98E2B','#E0B04C','#8A5B12'],
+  rice:    ['#EFE3C2','#F8F1DC','#D9C28F'],
+  plantain:['#E8A93C','#F4C765','#B97817'],
+  sorrel:  ['#7E1D33','#A93A52','#4F0E1E'],
+  snapper: ['#D96A3B','#F0935F','#A03E18'],
+  saltfish:['#C75438','#E07A55','#8E2F18'],
+  johnny:  ['#E2B45A','#F1CE85','#B58430'],
+  ducana:  ['#C8A45C','#E3C685','#97713A'],
+  pepperpot:['#3E5232','#5C7347','#27331F'],
+  oxtail:  ['#6B3315','#8E4A22','#43200C'],
+  juice:   ['#E08A1E','#F4AC45','#AD6410']
+};
+const CLOTHS = {
+  mayaA:'radial-gradient(120% 120% at 20% 0%, #1E4F36, #0E2A1C)',
+  deeA:'radial-gradient(120% 120% at 80% 0%, #14424E, #0B232A)',
+  altA:'radial-gradient(120% 120% at 30% 0%, #5A2236, #2C0F1B)',
+  mayaB:'radial-gradient(120% 120% at 70% 0%, #4F3110, #241604)'
+};
+
+/* ---------- seed data ---------- */
+const chefs = [
+  { id:'maya', name:'Maya Joseph', kitchen:"Maya's Yard Kitchen", initials:'MJ', hue:'#D98A06',
+    style:'Sunday pots & slow curries', story:'Maya learned curry goat from her grandmother in Swetes and has fed half the village from her yard kitchen for fifteen years.', signature:'Curry goat with coconut rice' },
+  { id:'dee', name:'Devon “Chef Dee” Browne', kitchen:"Dee's Fish Shack", initials:'DB', hue:'#1B6E82',
+    style:'Fresh catch, open fire', story:'Dee buys his snapper straight off the boats at Point Wharf every Friday morning. If the sea doesn\u2019t provide, the drop doesn\u2019t happen.', signature:'Grilled snapper with provisions' },
+  { id:'althea', name:'Althea Simon', kitchen:"Althea's Sweet Hand", initials:'AS', hue:'#C84A6B',
+    style:'Ducana, saltfish & baking', story:'Althea\u2019s ducana sells out at every church fair in St. John\u2019s. Sweet potato grated by hand, always wrapped in real banana leaf.', signature:'Ducana & chop-up plate' }
+];
+
+const drops = [
+  { id:'maya-sat', chefId:'maya', title:"Maya's Saturday Pot", cloth:'mayaA',
+    date: NOW + 2*D, deadline: NOW + D + 6*H, closedManually:false, completed:false,
+    pickup:{ location:'Yard Kitchen, Swetes Village', directions:'Green gate opposite the Moravian church. Parking on the road.', map:true,
+      windows:['1:00 – 2:00 PM','2:00 – 3:00 PM'] },
+    policy:'Cancel free until orders close — just message us on WhatsApp.',
+    payment:['pickup','online'],
+    items:[
+      { id:'m1', name:'Curry goat & coconut rice', desc:'Slow-cooked overnight, bone-in, with peas in the rice.', price:45, qty:30, sold:18, art:'curry', tags:['Contains: dairy'], allergen:true },
+      { id:'m2', name:'Channa & pumpkin curry', desc:'Vegetarian. Chickpeas, local pumpkin, roti on the side.', price:35, qty:15, sold:4, art:'channa', tags:['Vegetarian','Vegan option'] },
+      { id:'m3', name:'Fried plantain (side)', desc:'Sweet, ripe, six pieces.', price:10, qty:20, sold:8, art:'plantain', tags:['Vegan','Gluten-free'] },
+      { id:'m4', name:'Sorrel drink (500ml)', desc:'Brewed with ginger and clove. Served cold.', price:8, qty:25, sold:9, art:'sorrel', tags:['Vegan'] }
+    ]},
+  { id:'dee-fri', chefId:'dee', title:"Dee's Friday Fish Fry", cloth:'deeA',
+    date: NOW + 9*H, deadline: NOW + 4*H + 35*60e3, closedManually:false, completed:false,
+    pickup:{ location:'Point Wharf Fish Market, St. John\u2019s', directions:'Last stall on the water side. Ask anyone for Chef Dee.', map:true,
+      windows:['6:00 – 7:00 PM','7:00 – 8:00 PM'] },
+    policy:'No cancellations after orders close — the fish is already on the fire.',
+    payment:['pickup'],
+    items:[
+      { id:'d1', name:'Grilled snapper & provisions', desc:'Whole fish, scotch bonnet butter, breadfruit and sweet potato.', price:55, qty:24, sold:21, art:'snapper', tags:['Contains: fish'], allergen:true },
+      { id:'d2', name:'Saltfish & chop-up', desc:'Antiguan style with eggplant, okra and spinach chop-up.', price:38, qty:20, sold:11, art:'saltfish', tags:['Contains: fish'], allergen:true },
+      { id:'d3', name:'Johnny cakes (6)', desc:'Fried golden. Best dipped in the snapper butter.', price:12, qty:30, sold:22, art:'johnny', tags:['Contains: gluten'], allergen:true }
+    ]},
+  { id:'alt-sun', chefId:'althea', title:"Althea's Ducana Sunday", cloth:'altA',
+    date: NOW + 3*D, deadline: NOW + 2*D, closedManually:false, completed:false,
+    pickup:{ location:'Ebenezer Church Hall, St. John\u2019s', directions:'Side entrance on Tanner Street, look for the yellow table.', map:true,
+      windows:['12:00 – 1:30 PM'] },
+    policy:'Cancel free until orders close — message us on WhatsApp.',
+    payment:['pickup','online'],
+    items:[
+      { id:'a1', name:'Ducana & saltfish plate', desc:'Two ducana wrapped in banana leaf, saltfish, chop-up.', price:40, qty:20, sold:20, art:'ducana', tags:['Contains: fish'], allergen:true },
+      { id:'a2', name:'National dish: fungee & pepperpot', desc:'Cornmeal fungee with Althea\u2019s deep green pepperpot.', price:42, qty:15, sold:15, art:'pepperpot', tags:['Contains: salt meat'] }
+    ]},
+  { id:'maya-ox', chefId:'maya', title:"Maya's Oxtail Night", cloth:'mayaB',
+    date: NOW - 5*D, deadline: NOW - 6*D, closedManually:false, completed:true,
+    pickup:{ location:'Yard Kitchen, Swetes Village', directions:'Green gate opposite the Moravian church.', map:true, windows:['6:00 – 8:00 PM'] },
+    policy:'Cancel free until orders close.',
+    payment:['pickup','online'],
+    items:[
+      { id:'x1', name:'Oxtail & rice and peas', desc:'Butter beans, thick gravy.', price:50, qty:28, sold:28, art:'oxtail', tags:[] },
+      { id:'x2', name:'Passionfruit juice (500ml)', desc:'Fresh squeezed.', price:8, qty:20, sold:14, art:'juice', tags:['Vegan'] }
+    ]}
+];
+
+let orderSeq = 113;
+const orders = [
+  o('dee-fri','Sherice Thomas','+1 268 770 1123',[['d1',2],['d3',1]],'6:00 – 7:00 PM','pickup','cash-due','confirmed','online', NOW-5*H),
+  o('dee-fri','Kareem Phillip','+1 268 723 9981',[['d1',1],['d2',1]],'7:00 – 8:00 PM','pickup','cash-due','confirmed','manual', NOW-4*H),
+  o('dee-fri','Anna Maier','+49 171 555 2310',[['d2',2],['d3',2]],'6:00 – 7:00 PM','pickup','cash-due','confirmed','online', NOW-3*H),
+  o('maya-sat','Junie Benjamin','+1 268 764 3302',[['m1',2],['m3',1],['m4',2]],'1:00 – 2:00 PM','online','paid-online','confirmed','online', NOW-26*H),
+  o('maya-sat','Patrice Gomes','+1 268 728 5519',[['m1',1],['m2',1]],'2:00 – 3:00 PM','pickup','cash-due','confirmed','online', NOW-20*H),
+  o('maya-sat','Orville James','+1 268 781 0044',[['m1',3]],'1:00 – 2:00 PM','online','awaiting','placed','manual', NOW-9*H),
+  o('alt-sun','Marcia Browne','+1 268 770 8876',[['a1',2],['a2',1]],'12:00 – 1:30 PM','online','paid-online','confirmed','online', NOW-30*H),
+  o('maya-ox','Cleo Richards','+1 268 725 4410',[['x1',2],['x2',2]],'6:00 – 8:00 PM','pickup','cash-collected','collected','online', NOW-6*D),
+  o('maya-ox','Devon Hill','+1 268 779 2204',[['x1',1]],'6:00 – 8:00 PM','online','paid-online','collected','online', NOW-6*D),
+  o('maya-ox','Tessa Martin','+1 268 722 6671',[['x1',2]],'6:00 – 8:00 PM','pickup','cash-due','no-show','online', NOW-6*D)
+];
+function o(dropId,name,phone,pairs,win,method,pay,status,source,at){
+  return { code:'WT-'+(orderSeq++).toString(36).toUpperCase().padStart(4,'0'), dropId, name, phone,
+    items:pairs.map(([itemId,qty])=>({itemId,qty})), window:win, method, pay, status, source, at, noShowFlag:false };
+}
+/* mark Tessa's number as a recorded no-show */
+orders[9].noShowFlag = true;
+
+/* ---------- v3: money rules & runners ---------- */
+const PLATFORM_RATE = 0.10, RUNNER_RATE = 0.10; /* founding chefs: 5% platform for first 8 weeks */
+const TIERS = [{n:'New',cap:10},{n:'Proven',cap:25},{n:'Captain',cap:50}];
+const RUNNERS = [
+  { id:'keisha', name:'Keisha Browne', initials:'KB', hue:'#2E7D4F', phone:'+1 268 770 4521', tier:1, cleanDrops:5,
+    vouchedBy:'dee', lifetime:31200, drops:['dee-fri','maya-sat'],
+    spot:{ name:'Customs Office — front desk', area:'St. John\u2019s', window:'12:00 – 1:00 PM', directions:'Ask for Keisha at the front desk. Lunch hour only.' } },
+  { id:'jerome', name:'Jerome Charles', initials:'JC', hue:'#1B6E82', phone:'+1 268 723 8810', tier:0, cleanDrops:1,
+    vouchedBy:'maya', lifetime:3800, drops:['maya-sat'],
+    spot:{ name:'APUA Office — staff room', area:'St. John\u2019s', window:'12:30 – 1:30 PM', directions:'Staff room, second floor. Jerome has the cooler bag.' } }
+];
+const runnerById = id => RUNNERS.find(r=>r.id===id);
+function runnerLabel(r){ return `Via ${r.name.split(' ')[0]} \u00b7 ${r.spot.name}`; }
+function seedRunnerOrder(dropId, rid, name, phone, pairs, pay, status, at){
+  const r = runnerById(rid);
+  const x = o(dropId, name, phone, pairs, r.spot.window + ' \u00b7 ' + r.spot.name, 'online', pay, status, 'online', at);
+  x.runnerId = rid; orders.push(x); return x;
+}
+seedRunnerOrder('dee-fri','keisha','Sharon Joseph','+1 268 771 2234',[['d1',2],['d3',2]],'paid-online','confirmed', NOW-7*H);
+seedRunnerOrder('dee-fri','keisha','Mervin Lake','+1 268 728 9913',[['d2',2]],'paid-online','confirmed', NOW-6*H);
+seedRunnerOrder('dee-fri','keisha','Tessa Knight','+1 268 770 6610',[['d1',1],['d3',1]],'awaiting','placed', NOW-2*H);
+seedRunnerOrder('maya-sat','jerome','Aldene Peters','+1 268 771 8845',[['m1',2],['m4',1]],'paid-online','confirmed', NOW-22*H);
+seedRunnerOrder('maya-sat','jerome','Curtis Henry','+1 268 723 5511',[['m2',2],['m3',1]],'paid-online','confirmed', NOW-20*H);
+seedRunnerOrder('maya-sat','jerome','Nadia Simon','+1 268 770 2208',[['m1',2],['m4',1]],'paid-online','confirmed', NOW-12*H);
+
+const platesOf = ord => ord.items.reduce((t,li)=>t+li.qty,0);
+function runnerPlates(rid, dropId){
+  return orders.filter(x=>x.runnerId===rid && x.dropId===dropId && x.status!=='cancelled').reduce((t,x)=>t+platesOf(x),0);
+}
+function runnerRemaining(rid, dropId){
+  const r = runnerById(rid); return Math.max(0, TIERS[r.tier].cap - runnerPlates(rid, dropId));
+}
+/* immutable-style split (demo derives from snapshot prices) */
+function computeSplit(ord){
+  const t = orderTotal(ord);
+  const platform = Math.round(t*PLATFORM_RATE*100)/100;
+  const runner = ord.runnerId ? Math.round(t*RUNNER_RATE*100)/100 : 0;
+  return { total:t, platform, runner, chef: Math.round((t-platform-runner)*100)/100 };
+}
+function runnerEarned(rid){ /* accrued on collected */
+  return orders.filter(x=>x.runnerId===rid && x.status==='collected').reduce((t,x)=>t+computeSplit(x).runner,0);
+}
+function runnerPending(rid){
+  return orders.filter(x=>x.runnerId===rid && !['collected','cancelled','no-show'].includes(x.status)).reduce((t,x)=>t+computeSplit(x).runner,0);
+}
+
+/* ---------- state ---------- */
+const S = { role:'customer', viewName:'home', viewArg:null, cart:{ dropId:null, items:{} }, draft:{}, lastOrder:null, opTab:'drops', chefDrop:'dee-fri' };
+
+/* ---------- helpers ---------- */
+const byId = id => drops.find(d=>d.id===id);
+const chefOf = d => chefs.find(c=>c.id===d.chefId);
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const EC = n => 'EC$' + n.toLocaleString('en-US');
+const remaining = it => Math.max(0, it.qty - it.sold);
+function dropStatus(d){
+  if(d.completed) return 'completed';
+  if(d.items.every(i=>remaining(i)===0)) return 'soldout';
+  if(d.closedManually || Date.now() > d.deadline) return 'closed';
+  if(d.deadline - Date.now() < 12*H) return 'closing';
+  return 'open';
+}
+const canOrder = d => ['open','closing'].includes(dropStatus(d));
+function fmtDate(t){ return new Date(t).toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'}); }
+function fmtDateShort(t){ return new Date(t).toLocaleDateString('en-US',{weekday:'short', month:'short', day:'numeric'}); }
+function fmtTime(t){ return new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}); }
+function countdown(t){
+  let ms = t - Date.now(); if(ms<=0) return null;
+  const d=Math.floor(ms/D), h=Math.floor(ms%D/H), m=Math.floor(ms%H/60e3), s=Math.floor(ms%60e3/1e3);
+  if(d>0) return `${d}d ${h}h`;
+  if(h>0) return `${h}h ${m}m`;
+  return `${m}m ${String(s).padStart(2,'0')}s`;
+}
+function dropTotals(d){
+  const os = orders.filter(x=>x.dropId===d.id && x.status!=='cancelled');
+  const rev = os.reduce((t,x)=>t + orderTotal(x), 0);
+  return { count:os.length, rev };
+}
+function orderTotal(ord){
+  const d = byId(ord.dropId);
+  return ord.items.reduce((t,li)=>{ const it=d.items.find(i=>i.id===li.itemId); return t + (it?it.price*li.qty:0); },0);
+}
+const PAY_LABEL = { 'awaiting':'Awaiting payment', 'paid-online':'Paid online', 'cash-due':'Cash at pickup', 'cash-collected':'Cash collected', 'failed':'Payment failed', 'refunded':'Refunded' };
+const PAY_CHIP = { 'awaiting':'await', 'paid-online':'paid', 'cash-due':'cash', 'cash-collected':'paid', 'failed':'await', 'refunded':'cancelled' };
+const ST_LABEL = { 'placed':'Placed','confirmed':'Confirmed','ready':'Ready','collected':'Collected','no-show':'No-show','cancelled':'Cancelled' };
+const ST_CHIP = { 'placed':'cash','confirmed':'ready','ready':'ready','collected':'collected','no-show':'noshow','cancelled':'cancelled' };
+
+/* plate art builders */
+function plateScene(art, cloth, big){
+  const c = FOODS[art] || FOODS.curry;
+  return `<div class="plate-scene"><div class="cloth" style="background:${CLOTHS[cloth]||CLOTHS.mayaA}"></div>
+    <div class="plate" style="width:${big?'46%':'58%'};max-width:${big?'250px':'999px'}">
+      <div class="food" style="background:radial-gradient(circle at 36% 30%, ${c[1]}, ${c[0]} 58%, ${c[2]})"></div>
+      <div class="gloss"></div>
+      <svg class="steam" viewBox="0 0 100 70" aria-hidden="true">
+        <path d="M30 65 C 26 50, 36 44, 32 30 C 29 20, 34 12, 32 4"/>
+        <path d="M52 66 C 48 52, 58 45, 54 31 C 51 21, 56 13, 54 5"/>
+        <path d="M73 64 C 69 50, 79 44, 75 30 C 72 20, 77 12, 75 4"/>
+      </svg>
+    </div></div>`;
+}
+function plateMini(art){
+  const c = FOODS[art] || FOODS.curry;
+  return `<div class="plate-mini" style="background:linear-gradient(135deg,#F3EFE2,#E4DEC8)"><div class="food" style="background:radial-gradient(circle at 36% 30%, ${c[1]}, ${c[0]} 58%, ${c[2]})"></div></div>`;
+}
+function avatarHTML(chef, cls){
+  return `<div class="avatar ${cls||''}" style="background:radial-gradient(circle at 32% 28%, ${chef.hue}, #14201A 160%)">${chef.initials}</div>`;
+}
+function waLink(text){ return 'https://wa.me/12685550100?text='+encodeURIComponent(text); }
+function toast(msg){
+  const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+function openModal(html){ document.getElementById('modalBox').innerHTML = html; document.getElementById('modalVeil').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(){ document.getElementById('modalVeil').classList.remove('open'); document.body.style.overflow=''; }
+
+/* =====================================================
+   VIEWS
+   ===================================================== */
+function ticketCard(d){
+  const chef = chefOf(d), st = dropStatus(d);
+  const total = d.items.reduce((t,i)=>t+i.qty,0), soldT = d.items.reduce((t,i)=>t+i.sold,0);
+  const leftPct = Math.round((1 - soldT/total)*100);
+  const day = new Date(d.date);
+  const badge = st==='closing' ? `<span class="badge closing">Closing soon</span>`
+    : st==='soldout' ? `<span class="badge soldout">Sold out</span>`
+    : st==='closed' ? `<span class="badge done">Orders closed</span>`
+    : st==='completed' ? `<span class="badge done">Past drop</span>`
+    : `<span class="badge open">Taking orders</span>`;
+  const cd = countdown(d.deadline);
+  const peek = d.items.slice(0,3).map(i=>i.name.split('&')[0].split('(')[0].trim()).join(' · ');
+  return `<article class="ticket reveal" data-go="drop" data-arg="${d.id}" tabindex="0" role="link" aria-label="View ${esc(d.title)}">
+    <div class="art">${plateScene(d.items[0].art, d.cloth)}
+      <div class="stamp"><b>${day.getDate()}</b><small>${day.toLocaleDateString('en-US',{month:'short'})}</small></div>
+      ${badge}
+    </div>
+    <div class="body"><span class="notch"></span>
+      <div class="chef-chip">${avatarHTML(chef)}<div class="who"><small>${esc(chef.kitchen)}</small><b>${esc(chef.name)}</b></div></div>
+      <h3>${esc(d.title)}</h3>
+      <p class="menu-peek">${esc(peek)}</p>
+      <div class="facts">
+        <span class="fact">📍 ${esc(d.pickup.location.split(',')[0])}</span>
+        <span class="fact">🕐 ${esc(d.pickup.windows[0].split('–')[0].trim())}${d.pickup.windows.length>1?'+':''}</span>
+        ${cd && canOrder(d) ? `<span class="fact ${st==='closing'?'hot':''}">⏳ Closes in <span class="mono" data-deadline="${d.deadline}">${cd}</span></span>`
+          : `<span class="fact">Orders closed</span>`}
+      </div>
+      ${st!=='completed' ? `<div class="meter ${leftPct<=25?'low':''}">
+        <div class="row"><span class="left">${st==='soldout'?'Everything is gone':'Portions remaining'}</span><span class="pct">${leftPct}%</span></div>
+        <div class="track"><div class="fill" data-fill="${leftPct}"></div></div>
+      </div>`:''}
+      <div class="cta-row"><button class="btn ${canOrder(d)?'btn-leaf':'btn-ghost'} btn-block">${canOrder(d)?'View menu & order':'View menu'}</button></div>
+    </div>
+  </article>`;
+}
+
+function viewHome(){
+  const active = drops.filter(d=>!d.completed);
+  const past = drops.filter(d=>d.completed);
+  return `
+  <div class="hero">
+    <canvas id="fireflies" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <div class="hero-eyebrow anim-h"><span class="dot"></span> Antigua · Preorder only · Small batches</div>
+      <h1><span class="anim-h" style="display:block">Real food from</span>
+          <span class="anim-h" style="display:block">the island's best</span>
+          <span class="anim-h" style="display:block"><span class="hl">home cooks<svg viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M3 10 Q 50 2 100 8 T 197 6"/></svg></span></span></h1>
+      <p class="lede anim-h">Every week, a few of Antigua's most talented home chefs cook a limited menu. You order before the deadline, they cook exactly enough, you pick it up hot. When it's gone, it's gone.</p>
+      <div class="hero-cta anim-h">
+        <button class="btn btn-mango" onclick="document.getElementById('thisweek').scrollIntoView({behavior:'smooth'})">See what's cooking ↓</button>
+        <a class="btn btn-ghost-cream" href="${waLink('Hi Wadadli Table! Send me this week\u2019s food drops 🍛')}" target="_blank" rel="noopener">Get drops on WhatsApp</a>
+      </div>
+      <div class="hero-meta anim-h">
+        <div><b class="mono" data-count="${active.length}">0</b>drops this week</div>
+        <div><b class="mono" data-count="${chefs.length}">0</b>approved chefs</div>
+        <div><b class="mono">~2 min</b>to place an order</div>
+      </div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="track">${marqueeSpan()}${marqueeSpan()}</div></div>
+
+  <section class="block" id="thisweek">
+    <div class="wrap-wide">
+      <div class="sec-head"><div><div class="eyebrow">This week</div><h2>What's cooking?</h2>
+      <p class="sec-sub">Tap a drop to see the full menu, pickup spot and deadline. Order in about two minutes — no app, no account.</p></div></div>
+      <div class="drops-grid">${active.map(ticketCard).join('')}</div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap-wide">
+      <div class="sec-head"><div><div class="eyebrow">The cooks</div><h2>People, not restaurants</h2></div></div>
+      <div class="chefs-strip">
+        ${chefs.map(c=>`<div class="chef-card reveal">${avatarHTML(c)}<div><small>${esc(c.style)}</small><b>${esc(c.name)}</b><p>${esc(c.story)}</p></div></div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <div class="how">
+    <div class="wrap-wide">
+      <div class="eyebrow" style="color:var(--mango)">How it works</div>
+      <h2>Three steps. No apps.</h2>
+      <div class="how-grid">
+        <div class="how-step reveal"><div class="ico">🍛</div><b>Pick a drop</b><p>Each chef releases a limited menu for one date. See the menu, the price, and exactly where pickup happens.</p></div>
+        <div class="how-step reveal"><div class="ico">📲</div><b>Order before it closes</b><p>Your name and WhatsApp number — that's it. Pay online or with cash at pickup. Portions are limited and can sell out.</p></div>
+        <div class="how-step reveal"><div class="ico">🛍️</div><b>Collect it hot</b><p>Show your order code at the pickup window you chose. The chef cooked exactly enough — including yours.</p></div>
+      </div>
+    </div>
+  </div>
+
+  ${past.length?`<section class="block"><div class="wrap-wide">
+    <div class="sec-head"><div><div class="eyebrow">Recently</div><h2>Past drops</h2></div></div>
+    <div class="drops-grid">${past.map(ticketCard).join('')}</div>
+  </div></section>`:''}`;
+}
+function marqueeSpan(){
+  const dishes = ['Curry goat','Coconut rice','Grilled snapper','Ducana','Fungee & pepperpot','Saltfish chop-up','Johnny cakes','Sorrel','Fried plantain','Oxtail'];
+  return dishes.map(x=>`<span>${x}</span>`).join('');
+}
+
+/* ---------- drop detail ---------- */
+function viewDrop(id){
+  const d = byId(id); if(!d) return viewHome();
+  if(S.cart.dropId !== id){ S.cart = { dropId:id, items:{} }; }
+  const chef = chefOf(d), st = dropStatus(d), ordering = canOrder(d);
+  const cd = countdown(d.deadline);
+  const statusPill = ordering
+    ? `<span class="pill timer ${st==='closing'?'urgent':''}">⏳ Orders close in <span data-deadline="${d.deadline}">${cd}</span></span>`
+    : st==='soldout' ? `<span class="pill sold">Sold out — everything is gone</span>`
+    : st==='completed' ? `<span class="pill closed">This drop is finished</span>`
+    : `<span class="pill closed">Orders are closed</span>`;
+  return `
+  <div class="drop-hero">
+    <div class="back"><button class="btn-back" onclick="go('home')">← All drops</button></div>
+    ${plateScene(d.items[0].art, d.cloth, true)}
+  </div>
+  <div class="wrap">
+    <div class="drop-head reveal">
+      <div class="chef-chip" style="margin:0 0 10px">${avatarHTML(chef)}<div class="who"><small>${esc(chef.kitchen)}</small><b>${esc(chef.name)}</b></div></div>
+      <h1>${esc(d.title)}</h1>
+      <div class="status-line">${statusPill}</div>
+      ${S.via && RUNNERS.some(r=>r.id===S.via && r.drops.includes(d.id)) ? `<div class="via-banner">🤝 <span>Ordering through <b>${esc(runnerById(S.via).name.split(' ')[0])}</b> — collect at ${esc(runnerById(S.via).spot.name)}, ${esc(runnerById(S.via).spot.window)}. Paid online, never cash.</span></div>`:''}
+    </div>
+    <details class="acc reveal" id="pickupAcc">
+      <summary>📍 Pickup &amp; details
+        <span class="sum-sub">${fmtDateShort(d.date)} · ${1+RUNNERS.filter(r=>r.drops.includes(d.id)).length} way${RUNNERS.filter(r=>r.drops.includes(d.id)).length?'s':''} to collect</span>
+        <span class="chev">▾</span></summary>
+      <div class="acc-body">
+      <div class="ic-row"><div class="ic-ico">📅</div><div><small>Pickup day</small><b>${fmtDate(d.date)}</b><div class="sub">Windows: ${d.pickup.windows.join(' or ')}</div></div></div>
+      <div class="ic-row"><div class="ic-ico">📍</div><div><small>Pickup spot</small><b>${esc(d.pickup.location)}</b><div class="sub">${esc(d.pickup.directions)} ${d.pickup.map?'<a href="#" onclick="toast(\'Map opens in the live version\');return false" style="font-weight:700">Open map ↗</a>':''}</div></div></div>
+      ${RUNNERS.filter(r=>r.drops.includes(d.id)).map(r=>`<div class="ic-row"><div class="ic-ico">🤝</div><div><small>Or collect via a runner</small><b>${esc(r.spot.name)}</b><div class="sub">${esc(r.spot.window)} · with ${esc(r.name.split(' ')[0])} · pay online only · ${runnerRemaining(r.id,d.id)} plates left</div></div></div>`).join('')}
+      <div class="ic-row"><div class="ic-ico">💳</div><div><small>Payment</small><b>${d.payment.includes('online')?'Pay online or cash at pickup':'Cash at pickup'}</b></div></div>
+      <div class="ic-row"><div class="ic-ico">↩️</div><div><small>Cancellations</small><div class="sub" style="font-size:.88rem">${esc(d.policy)}</div></div></div>
+      <p class="note-soft" style="margin-top:10px">${esc(chef.story)}</p>
+      </div>
+    </details>
+    <div class="menu-list">
+      <div class="eyebrow" style="margin:8px 0 0">The menu · ${d.items.length} dishes</div>
+      ${d.items.map(it=>dishRow(d,it,ordering)).join('')}
+      <p class="note-soft">Allergies or questions? <a href="${waLink('Hi! Question about '+d.title+':')}" target="_blank" rel="noopener" style="font-weight:700">Message us on WhatsApp</a> before ordering.</p>
+    </div>
+  </div>`;
+}
+function dishRow(d,it,ordering){
+  const left = remaining(it);
+  const q = S.cart.items[it.id]||0;
+  const leftCls = left===0?'none':(left<=5?'low':'');
+  const leftTxt = left===0?'Sold out':(left<=5?`Only ${left} left`:`${left} available`);
+  return `<div class="dish reveal ${q>0?'in-cart':''} ${left===0?'out':''}" id="dish-${it.id}">
+    ${plateMini(it.art)}
+    <div class="d-main">
+      <h4>${esc(it.name)}</h4>
+      <div class="d-desc">${esc(it.desc)}</div>
+      ${it.tags.length?`<div class="tags">${it.tags.map(t=>`<span class="tag ${/contains/i.test(t)?'allergen':''}">${esc(t)}</span>`).join('')}</div>`:''}
+      <div class="d-foot">
+        <div><span class="price">${EC(it.price)}</span> &nbsp;<span class="left-note ${leftCls}">${leftTxt}</span></div>
+        ${ordering && left>0 ? `<div class="stepper">
+          <button aria-label="Remove one ${esc(it.name)}" onclick="bump('${it.id}',-1)" ${q===0?'disabled':''}>−</button>
+          <span class="qty" id="qty-${it.id}">${q}</span>
+          <button aria-label="Add one ${esc(it.name)}" onclick="bump('${it.id}',1)" ${q>=left?'disabled':''}>+</button>
+        </div>`:''}
+      </div>
+    </div>
+  </div>`;
+}
+function bump(itemId, delta){
+  const d = byId(S.cart.dropId); const it = d.items.find(i=>i.id===itemId);
+  const cur = S.cart.items[itemId]||0;
+  const next = Math.min(Math.max(0, cur+delta), remaining(it));
+  if(next===cur && delta>0){ toast(`Only ${remaining(it)} of those left`); return; }
+  if(next===0) delete S.cart.items[itemId]; else S.cart.items[itemId]=next;
+  const el = document.getElementById('qty-'+itemId);
+  if(el){ el.textContent = next;
+    if(window.gsap && !reduceMotion) gsap.fromTo(el,{scale:1.45},{scale:1,duration:.3,ease:'back.out(3)'});
+  }
+  const row = document.getElementById('dish-'+itemId);
+  if(row){ row.classList.toggle('in-cart', next>0);
+    row.querySelector('.stepper button:first-child').disabled = next===0;
+    row.querySelector('.stepper button:last-child').disabled = next>=remaining(it);
+  }
+  refreshOrderbar();
+}
+function cartTotal(){
+  const d = byId(S.cart.dropId); if(!d) return 0;
+  return Object.entries(S.cart.items).reduce((t,[id,q])=>{ const it=d.items.find(i=>i.id===id); return t+it.price*q; },0);
+}
+function cartCount(){ return Object.values(S.cart.items).reduce((a,b)=>a+b,0); }
+function refreshOrderbar(){
+  const bar = document.getElementById('orderbar');
+  const show = S.viewName==='drop' && cartCount()>0;
+  bar.classList.toggle('show', show);
+  document.body.classList.toggle('view-with-orderbar', show);
+  if(show) document.getElementById('obTotal').textContent = EC(cartTotal()) + ' · ' + cartCount() + (cartCount()===1?' item':' items');
+}
+
+/* ---------- checkout ---------- */
+function viewCheckout(){
+  const d = byId(S.cart.dropId);
+  if(!d || cartCount()===0) return viewHome();
+  const rows = Object.entries(S.cart.items).map(([id,q])=>{
+    const it=d.items.find(i=>i.id===id);
+    return `<div class="s-row"><span class="n">${q} \u00d7 ${esc(it.name)}</span><span class="mono">${EC(it.price*q)}</span></div>`;
+  }).join('');
+  const plates = cartCount();
+  const carriers = RUNNERS.filter(r=>r.drops.includes(d.id));
+  const pre = S.via && carriers.some(r=>r.id===S.via && runnerRemaining(r.id,d.id)>=plates) ? S.via : null;
+  const winCards = d.pickup.windows.map((w,i)=>`<label class="radio-card ${(!pre && i===0)?'sel':''}">
+    <input type="radio" name="win" value="win|${esc(w)}" ${(!pre && i===0)?'checked':''} onchange="selCard(this);updatePayOptions()">
+    <span>${esc(w)}<small>${esc(d.pickup.location.split(',')[0])} \u00b7 ${fmtDateShort(d.date)}</small></span></label>`).join('');
+  const runCards = carriers.map(r=>{
+    const left = runnerRemaining(r.id, d.id), full = left < plates;
+    return `<label class="radio-card is-runner ${pre===r.id?'sel':''} ${full?'full':''}">
+      <input type="radio" name="win" value="run|${r.id}" ${pre===r.id?'checked':''} ${full?'disabled':''} onchange="selCard(this);updatePayOptions()">
+      <span>${esc(runnerLabel(r))}<small>${full? 'Full for this drop' : esc(r.spot.window)+' \u00b7 pay online'+(left<=5?' \u00b7 only '+left+' plates left':'')}</small></span></label>`;
+  }).join('');
+  return `<div class="wrap form-page">
+    <button class="btn-back" style="background:var(--card);color:var(--ink);border-color:var(--line)" onclick="go('drop','${d.id}')">\u2190 Back to menu</button>
+    <h1 class="reveal" style="font-size:1.9rem;margin:18px 0 6px">Almost there</h1>
+    <p class="reveal" style="color:var(--ink-60);margin-bottom:16px">Three small steps — about a minute.</p>
+    <div class="summary-box reveal">${rows}<div class="s-row total"><span class="n">Total</span><span>${EC(cartTotal())}</span></div></div>
+
+    <div class="stepblock reveal" id="step1">
+      <div class="step-tag"><span class="n">1</span><b>Who's collecting?</b></div>
+      <div class="field"><input type="text" id="f-name" autocomplete="name" placeholder="Your name" value="${esc(S.draft.name||'')}" oninput="gateCheckout()" aria-label="Your name">
+        <div class="err">Please tell us your name.</div></div>
+      <div class="field"><input type="tel" id="f-phone" autocomplete="tel" inputmode="tel" placeholder="WhatsApp number · +1 268 \u2026" value="${esc(S.draft.phone||'')}" oninput="gateCheckout()" aria-label="WhatsApp number">
+        <div class="hint">Visiting number? Works too — anything with WhatsApp.</div>
+        <div class="err">We need a number to confirm your order.</div></div>
+    </div>
+
+    <div class="stepblock locked" id="step2">
+      <div class="step-tag"><span class="n">2</span><b>Where will you collect?</b></div>
+      <div class="radio-cards" id="winGroup">${winCards}${runCards}</div>
+      ${carriers.length?'<div class="hint" style="margin-top:8px">Runner spots are workplaces — a trusted person hands you your order at lunch. Paid online, never cash.</div>':''}
+    </div>
+
+    <div class="stepblock locked" id="step3">
+      <div class="step-tag"><span class="n">3</span><b>How will you pay?</b></div>
+      <div class="radio-cards" id="payGroup"></div>
+      <button class="btn btn-mango btn-block" style="margin-top:16px" onclick="placeOrder()">Confirm my order \u00b7 ${EC(cartTotal())}</button>
+      <p class="note-soft" style="text-align:center">By ordering you agree: ${esc(d.policy)}</p>
+    </div>
+  </div>`;
+}
+function gateCheckout(){
+  const n = document.getElementById('f-name'), p = document.getElementById('f-phone');
+  if(!n || !p) return;
+  const ok = n.value.trim().length>0 && p.value.replace(/\D/g,'').length>=7;
+  ['step2','step3'].forEach(id=>{ const el=document.getElementById(id); if(el) el.classList.toggle('locked', !ok); });
+  if(ok && window.gsap && !reduceMotion && !gateCheckout._done){ gateCheckout._done = true;
+    gsap.fromTo('#step2,#step3',{y:14},{y:0,duration:.45,ease:'power2.out',stagger:.08});
+  }
+  if(!ok) gateCheckout._done = false;
+}
+function selectedCollection(){
+  const el = document.querySelector('input[name=win]:checked');
+  if(!el) return null;
+  const [kind, val] = el.value.split('|');
+  return { kind, val };
+}
+function updatePayOptions(){
+  const d = byId(S.cart.dropId); if(!d) return;
+  const sel = selectedCollection();
+  const isRunner = sel && sel.kind==='run';
+  const hasOnline = d.payment.includes('online');
+  const g = document.getElementById('payGroup'); if(!g) return;
+  if(isRunner){
+    g.innerHTML = `<label class="radio-card sel"><input type="radio" name="pay" value="online" checked> <span>Pay online<small>We send a secure payment link on WhatsApp \u2014 your runner never touches money</small></span></label>`;
+  } else {
+    g.innerHTML = `<label class="radio-card sel"><input type="radio" name="pay" value="pickup" checked onchange="selCard(this)"> <span>Cash at pickup<small>Bring ${EC(cartTotal())} \u2014 exact change helps</small></span></label>` +
+      (hasOnline?`<label class="radio-card"><input type="radio" name="pay" value="online" onchange="selCard(this)"> <span>Pay online<small>We send you a secure payment link on WhatsApp</small></span></label>`:'');
+  }
+}
+function selCard(input){
+  input.closest('.radio-cards').querySelectorAll('.radio-card').forEach(l=>l.classList.remove('sel'));
+  input.closest('.radio-card').classList.add('sel');
+}
+function placeOrder(){
+  const d = byId(S.cart.dropId);
+  const name = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  let ok = true;
+  document.getElementById('f-name').closest('.field').classList.toggle('invalid', !name); if(!name) ok=false;
+  const phoneOk = phone.replace(/\D/g,'').length >= 7;
+  document.getElementById('f-phone').closest('.field').classList.toggle('invalid', !phoneOk); if(!phoneOk) ok=false;
+  if(!ok){ toast('Two small things to fill in first'); return; }
+  S.draft = { name, phone };
+  if(!canOrder(d)){ toast('Sorry \u2014 this drop just closed for orders.'); go('drop', d.id); return; }
+  const sel = selectedCollection();
+  if(!sel){ toast('Choose where you\u2019ll collect'); return; }
+  let runner = null, winLabel = '';
+  if(sel.kind==='run'){
+    runner = runnerById(sel.val);
+    /* invariant 12: runner channel is prepaid-online only; invariant 13: caps server-side */
+    if(runnerRemaining(runner.id, d.id) < cartCount()){
+      toast(`${runner.name.split(' ')[0]}\u2019s spot just filled up \u2014 ${runnerRemaining(runner.id,d.id)} plates left via ${runner.name.split(' ')[0]}`);
+      render(); return;
+    }
+    winLabel = runner.spot.window + ' \u00b7 ' + runner.spot.name;
+  } else { winLabel = sel.val; }
+  /* atomic-style availability check at confirmation */
+  for(const [id,q] of Object.entries(S.cart.items)){
+    const it = d.items.find(i=>i.id===id);
+    if(q > remaining(it)){ toast(`Sorry \u2014 \u201c${it.name}\u201d just sold out at ${remaining(it)} left.`); go('drop', d.id); return; }
+  }
+  const payEl = document.querySelector('input[name=pay]:checked');
+  const method = runner ? 'online' : (payEl ? payEl.value : 'pickup');
+  for(const [id,q] of Object.entries(S.cart.items)){ d.items.find(i=>i.id===id).sold += q; }
+  const ord = o(d.id, name, phone, Object.entries(S.cart.items).map(([id,q])=>[id,q]), winLabel, method,
+    method==='online'?'awaiting':'cash-due', method==='online'?'placed':'confirmed', 'online', Date.now());
+  if(runner) ord.runnerId = runner.id;
+  orders.push(ord);
+  S.lastOrder = ord.code;
+  S.cart = { dropId:null, items:{} };
+  S.via = null;
+  go('confirm', ord.code);
+}
+/* ---------- confirmation & status ---------- */
+function ticketHTML(ord, heading){
+  const d = byId(ord.dropId), chef = chefOf(d);
+  const rows = ord.items.map(li=>{ const it=d.items.find(i=>i.id===li.itemId);
+    return `<div class="s-row"><span class="n">${li.qty} × ${esc(it.name)}</span><span class="mono">${EC(it.price*li.qty)}</span></div>`; }).join('');
+  const payCls = ['paid-online','cash-collected'].includes(ord.pay)?'paid':'cash';
+  return `<div class="confirm-ticket reveal" id="ticketEl">
+    <div class="ct-top">
+      <div class="ct-brand">Wadadli Table · Antigua</div>
+      <h2>${esc(heading)}</h2>
+      <div class="ct-code"><small>Your order code</small><b>${ord.code}</b></div>
+    </div>
+    <div class="ct-perf"></div>
+    <div class="ct-body">
+      <div class="ct-rows">${rows}
+        <div class="s-row total"><span class="n">Total</span><span>${EC(orderTotal(ord))}</span></div>
+      </div>
+      <span class="ct-pay ${payCls}">${['paid-online','cash-collected'].includes(ord.pay)?'✓':'●'} ${PAY_LABEL[ord.pay]}</span>
+      &nbsp;<span class="ct-pay ${ST_CHIP[ord.status]==='collected'?'paid':'cash'}" style="background:var(--bone);border:1px solid var(--line);color:var(--ink-60)">${ST_LABEL[ord.status]}</span>
+      <div class="ct-pickup">
+        <small style="font-size:.64rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-40)">Pickup</small>
+        <b>${fmtDate(d.date)} · ${esc(ord.window)}</b>
+        <div class="sub">📍 ${ord.runnerId ? esc(runnerById(ord.runnerId).spot.name + ', ' + runnerById(ord.runnerId).spot.area) : esc(d.pickup.location)}</div>
+        <div class="sub">${ord.runnerId ? esc(runnerById(ord.runnerId).spot.directions) : esc(d.pickup.directions)}</div>
+        ${ord.runnerId ? `<div class="sub" style="margin-top:4px">🤝 Your runner is <b>${esc(runnerById(ord.runnerId).name)}</b> — they hand you the food, already paid.</div>`:''}
+        <div class="sub" style="margin-top:6px">From <b>${esc(chef.kitchen)}</b> — give your name (${esc(ord.name)}) and this code.</div>
+      </div>
+      <div class="barcode" aria-hidden="true"></div>
+      <div style="text-align:center" class="mono" >${ord.code}</div>
+    </div>
+    <div class="ct-foot">Keep this safe — a screenshot is perfect.</div>
+  </div>`;
+}
+function viewConfirm(code){
+  const ord = orders.find(x=>x.code===code); if(!ord) return viewHome();
+  const d = byId(ord.dropId);
+  const waMsg = `Hi! I just ordered from ${d.title} 🎉 Order code ${ord.code}, pickup ${fmtDateShort(d.date)} ${ord.window}.`;
+  return `<div class="wrap confirm-wrap">
+    <div class="confetti-note reveal"><div class="big">🎉</div>
+      <h1 style="font-size:1.8rem">Order in, ${esc(ord.name.split(' ')[0])}!</h1>
+      <p style="color:var(--ink-60);margin-top:6px">${ord.method==='online'?'We\u2019ll send your payment link on WhatsApp in a moment.':'The chef is counting you in. Bring cash at pickup.'}</p>
+    </div>
+    ${ticketHTML(ord, 'You\u2019re on the list')}
+    <div class="confirm-actions reveal">
+      <a class="btn btn-wa btn-block" target="_blank" rel="noopener" href="${waLink(waMsg)}">Share / save on WhatsApp</a>
+      <button class="btn btn-ghost btn-block" onclick="go('status','${ord.code}')">View my order status</button>
+      <button class="btn btn-ghost btn-block" onclick="go('home')">Back to this week's drops</button>
+    </div>
+    <p class="screenshot-hint">📸 Screenshot the ticket above — that's all you need at pickup.</p>
+  </div>`;
+}
+function viewStatus(code){
+  const ord = code ? orders.find(x=>x.code===code.toUpperCase()) : null;
+  return `<div class="wrap confirm-wrap">
+    <h1 class="reveal" style="font-size:1.9rem">Order status</h1>
+    <p class="reveal" style="color:var(--ink-60);margin:6px 0 18px">In the live version this page opens from a secure link — no login needed.</p>
+    <div class="field reveal"><label for="lk">Order code</label>
+      <input type="text" id="lk" class="mono" placeholder="WT-0000" value="${esc(code||'')}" style="text-transform:uppercase">
+    </div>
+    <button class="btn btn-leaf btn-block reveal" onclick="go('status', document.getElementById('lk').value.trim())">Find my order</button>
+    ${code && !ord ? `<p class="reveal" style="margin-top:16px;color:var(--flame);font-weight:700">No order found with code “${esc(code)}”. Check the code on your confirmation, or message us on WhatsApp.</p>`:''}
+    ${ord ? `<div style="margin-top:24px">${ticketHTML(ord,'Order status')}</div>
+      <div class="confirm-actions reveal"><a class="btn btn-wa btn-block" target="_blank" rel="noopener" href="${waLink('Hi! Question about my order '+ord.code)}">Question? WhatsApp us</a></div>`:''}
+  </div>`;
+}
+
+/* =====================================================
+   CHEF DASHBOARD
+   ===================================================== */
+function viewChef(){
+  const myDrops = drops.filter(d=>d.chefId==='dee');
+  const d = byId(S.chefDrop) && byId(S.chefDrop).chefId==='dee' ? byId(S.chefDrop) : myDrops[0];
+  S.chefDrop = d.id;
+  const chef = chefOf(d), st = dropStatus(d);
+  const os = orders.filter(x=>x.dropId===d.id && !['cancelled'].includes(x.status));
+  const tot = dropTotals(d);
+  const soldT = d.items.reduce((t,i)=>t+i.sold,0);
+  const leftT = d.items.reduce((t,i)=>t+remaining(i),0);
+  const cd = countdown(d.deadline);
+  const ready = d.ready;
+  const byWin = {};
+  d.pickup.windows.forEach(w=>byWin[w]=[]);
+  os.forEach(x=>{ (byWin[x.window]=byWin[x.window]||[]).push(x); });
+  return `<div class="wrap-wide dash">
+    <div class="dash-head reveal">
+      <div><div class="eyebrow">Good afternoon, ${esc(chef.name.split(' ')[0])}</div>
+        <h1>${esc(d.title)}</h1>
+        <div class="sub">Pickup ${fmtDate(d.date)} · ${esc(d.pickup.location)}</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-sm btn-ghost" onclick="openPriceHelper()">🧮 Price helper</button>
+        ${canOrder(d)?`<span class="pill timer ${st==='closing'?'urgent':''}">⏳ Orders close in <span data-deadline="${d.deadline}">${cd}</span></span>`:`<span class="pill closed">Orders closed</span>`}
+      </div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat accent reveal"><small>Expected money</small><b data-count="${tot.rev}" data-prefix="EC$">EC$0</b></div>
+      <div class="stat reveal"><small>Orders</small><b data-count="${tot.count}">0</b></div>
+      <div class="stat reveal"><small>Portions sold</small><b data-count="${soldT}">0</b></div>
+      <div class="stat reveal"><small>Still available</small><b data-count="${leftT}">0</b></div>
+    </div>
+    <div class="panel reveal">
+      <h3>🍳 What to cook <span class="count">your shopping &amp; prep list</span></h3>
+      ${d.items.map(it=>`<div class="prep-row">
+        ${plateMini(it.art)}
+        <div class="pr-name">${esc(it.name)}<small>${EC(it.price)} each · ${remaining(it)} still for sale</small></div>
+        <div><div class="prep-num">${it.sold}</div><small style="display:block;text-align:right;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-40)">portions</small></div>
+      </div>`).join('')}
+      <hr class="soft">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <div style="font-weight:800">Cook for <span class="mono" style="color:var(--leaf)">${soldT} portions</span> across <span class="mono" style="color:var(--leaf)">${tot.count} orders</span></div>
+        <button class="btn btn-sm ${ready?'btn-ghost':'btn-mango'}" onclick="markReady('${d.id}')">${ready?'✓ Marked as ready':'Mark food ready'}</button>
+      </div>
+      ${ready?'<p class="note-soft">Customers with confirmed orders get a “food is ready” WhatsApp.</p>':''}
+    </div>
+    <div class="panel reveal">
+      <h3>🧾 Who's collecting <span class="count">${os.length} pickups</span></h3>
+      ${Object.entries(byWin).map(([w,list],i)=>{
+        const cash = list.filter(x=>x.pay==='cash-due').length;
+        const open = i===0 ? 'open' : '';
+        return `<details class="acc win" ${open}><summary>🕐 ${esc(w)}
+          <span class="sum-sub">${list.length} pickup${list.length===1?'':'s'}${cash?` · ${cash} cash`:''}</span><span class="chev">▾</span></summary>
+        <div class="acc-body">${list.length? list.map(x=>chefPickRow(d,x)).join('') : '<div class="empty">No pickups here yet.</div>'}</div>
+        </details>`;
+      }).join('')}
+      <p class="note-soft">Someone can't make it? Don't worry — the operator handles cancellations and refunds.</p>
+    </div>
+    ${myDrops.length>1?`<div class="panel reveal"><h3>My other drops</h3>
+      ${myDrops.filter(x=>x.id!==d.id).map(x=>`<div class="drop-admin-row"><div class="t"><b>${esc(x.title)}</b><small>${fmtDateShort(x.date)}</small></div><button class="mini-btn" onclick="S.chefDrop='${x.id}';render()">Open</button></div>`).join('')}
+    </div>`:''}
+  </div>`;
+}
+function chefPickRow(d, x){
+  const itemsTxt = x.items.map(li=>{ const it=d.items.find(i=>i.id===li.itemId); return `${li.qty}× ${it.name.split('&')[0].split('(')[0].trim()}`; }).join(', ');
+  const done = ['collected','no-show'].includes(x.status);
+  return `<div class="pick-row">
+    <div class="who"><b>${esc(x.name)}</b> ${x.noShowFlag?'<span class="chip noshow" title="Previous no-show on record">!</span>':''}<div class="mono">${x.code} · ${esc(x.phone)}</div></div>
+    <div class="items">${esc(itemsTxt)} · <b class="mono">${EC(orderTotal(x))}</b></div>
+    <span class="chip ${PAY_CHIP[x.pay]}">${PAY_LABEL[x.pay]}</span>
+    ${done? `<span class="chip ${ST_CHIP[x.status]}">${ST_LABEL[x.status]}</span>`
+      : `<div class="row-actions">
+          <button class="mini-btn go" onclick="setOrderStatus('${x.code}','collected')">✓ Collected</button>
+          <button class="mini-btn warn" onclick="setOrderStatus('${x.code}','no-show')">No-show</button>
+        </div>`}
+  </div>`;
+}
+function markReady(id){ const d=byId(id); d.ready=!d.ready; toast(d.ready?'Marked ready — customers get a WhatsApp':'Un-marked'); render(); }
+function setOrderStatus(code, status){
+  const x = orders.find(o=>o.code===code); if(!x) return;
+  x.status = status;
+  if(status==='collected' && x.pay==='cash-due') x.pay='cash-collected';
+  if(status==='no-show') x.noShowFlag = true;
+  toast(status==='collected'? x.name.split(' ')[0]+'\u2019s order collected ✓' : 'Recorded as no-show — kept on file for the operator');
+  render();
+}
+
+/* =====================================================
+   OPERATOR DASHBOARD
+   ===================================================== */
+function viewOperator(){
+  const live = drops.filter(d=>!d.completed);
+  const allO = orders.filter(x=>x.status!=='cancelled');
+  const awaiting = orders.filter(x=>x.pay==='awaiting' && x.status!=='cancelled');
+  const totalSales = allO.reduce((t,x)=>t+orderTotal(x),0);
+  const tabs = [['drops','Drops'],['orders',`Orders${awaiting.length?' ·'+awaiting.length:''}`],['runners','Runners'],['settle','Settlement']];
+  return `<div class="wrap-wide dash">
+    <div class="dash-head reveal"><div>
+      <div class="eyebrow">Operator</div><h1>The whole kitchen</h1>
+      <div class="sub">Every drop, order and dollar — and the tools to fix anything.</div></div>
+      <button class="btn btn-mango btn-sm" onclick="openManualOrder()">＋ Manual order (WhatsApp / phone)</button>
+    </div>
+    <div class="stat-grid">
+      <div class="stat accent reveal"><small>Total sales</small><b data-count="${totalSales}" data-prefix="EC$">EC$0</b></div>
+      <div class="stat reveal"><small>Live drops</small><b data-count="${live.filter(d=>canOrder(d)).length}">0</b></div>
+      <div class="stat reveal"><small>Open orders</small><b data-count="${allO.filter(x=>!['collected','no-show'].includes(x.status) && !byId(x.dropId).completed).length}">0</b></div>
+      <div class="stat reveal"><small>Awaiting payment</small><b data-count="${awaiting.length}">0</b></div>
+    </div>
+    <div class="tabs reveal" role="tablist">${tabs.map(([k,l])=>`<button class="tab ${S.opTab===k?'on':''}" role="tab" onclick="S.opTab='${k}';render()">${l}</button>`).join('')}</div>
+    ${S.opTab==='drops'? opDrops() : S.opTab==='orders'? opOrders() : S.opTab==='runners'? opRunners() : opSettle()}
+  </div>`;
+}
+function opDrops(){
+  return drops.map(d=>{
+    const st = dropStatus(d), chef = chefOf(d), tot = dropTotals(d);
+    return `<div class="panel reveal">
+      <h3>${esc(d.title)} <span class="count">${esc(chef.name)} · pickup ${fmtDateShort(d.date)}</span></h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+        <span class="chip ${st==='closing'?'await':st==='open'?'paid':st==='soldout'?'noshow':'cancelled'}" style="text-decoration:none">${st==='closing'?'Closing soon':st==='open'?'Taking orders':st==='soldout'?'Sold out':st==='completed'?'Completed':'Closed'}</span>
+        <span class="chip cash">${tot.count} orders · ${EC(tot.rev)}</span>
+        ${!d.completed?`<button class="mini-btn ${d.closedManually?'go':''}" onclick="toggleDrop('${d.id}')">${d.closedManually?'Reopen ordering':'Close ordering now'}</button>`:''}
+      </div>
+      ${d.items.map(it=>`<div class="drop-admin-row">
+        <div class="t"><b>${esc(it.name)}</b><small>${EC(it.price)} · sold ${it.sold} of ${it.qty}</small></div>
+        ${!d.completed?`<div class="qty-edit" title="Capacity can't go below ${it.sold} already sold">
+          <button onclick="adjQty('${d.id}','${it.id}',-1)" ${it.qty<=it.sold?'disabled':''}>−</button>
+          <span class="v">${it.qty}</span>
+          <button onclick="adjQty('${d.id}','${it.id}',1)">＋</button>
+        </div>`:''}
+      </div>`).join('')}
+      <p class="note-soft">Capacity can be raised any time, lowered only down to portions already sold. Price changes never touch existing orders.</p>
+    </div>`;
+  }).join('');
+}
+function toggleDrop(id){ const d=byId(id); d.closedManually=!d.closedManually; toast(d.closedManually?'Ordering closed — customers see it instantly':'Ordering reopened'); render(); }
+function adjQty(dropId,itemId,delta){
+  const it = byId(dropId).items.find(i=>i.id===itemId);
+  const next = it.qty + delta;
+  if(next < it.sold){ toast(`Can't go below ${it.sold} — already sold`); return; }
+  it.qty = next; render();
+}
+function opOrders(){
+  const list = orders.slice().sort((a,b)=>b.at-a.at);
+  return `<div class="panel reveal"><h3>All orders <span class="count">${list.length} total · newest first</span></h3>
+    ${list.map(x=>{
+      const d = byId(x.dropId);
+      const itemsTxt = x.items.map(li=>{ const it=d.items.find(i=>i.id===li.itemId); return `${li.qty}× ${it.name.split('&')[0].split('(')[0].trim()}`; }).join(', ');
+      const dead = x.status==='cancelled';
+      return `<div class="pick-row" style="${dead?'opacity:.5':''}">
+        <div class="who"><b>${esc(x.name)}</b> ${x.noShowFlag?'<span class="chip noshow" title="No-show on record">no-show history</span>':''}${x.source==='manual'?'<span class="chip cash">manual</span>':''}${x.runnerId?`<span class="chip via">via ${runnerById(x.runnerId).name.split(' ')[0]}</span>`:''}
+          <div class="mono">${x.code} · ${esc(x.phone)}</div>
+          <div class="mono" style="font-size:.7rem;color:var(--ink-40)">${esc(d.title)} · ${esc(x.window)}</div></div>
+        <div class="items">${esc(itemsTxt)} · <b class="mono">${EC(orderTotal(x))}</b></div>
+        <span class="chip ${ST_CHIP[x.status]}">${ST_LABEL[x.status]}</span>
+        ${!dead?`<select class="mini-btn" style="appearance:auto" onchange="setPay('${x.code}',this.value)" aria-label="Payment status">
+          ${Object.entries(PAY_LABEL).map(([k,v])=>`<option value="${k}" ${x.pay===k?'selected':''}>${v}</option>`).join('')}
+        </select>
+        <div class="row-actions">
+          <a class="mini-btn" target="_blank" rel="noopener" href="${waLink(`Hi ${x.name.split(' ')[0]}! About your Wadadli Table order ${x.code}:`)}">WhatsApp</a>
+          ${!['collected','no-show'].includes(x.status)?`<button class="mini-btn warn" onclick="cancelOrder('${x.code}')">Cancel</button>`:''}
+        </div>`:''}
+      </div>`;
+    }).join('')}
+    <p class="note-soft">Cancelling instantly puts the portions back on sale. Customers cancel by WhatsApp — only you cancel in the system.</p>
+  </div>`;
+}
+function setPay(code,val){ const x=orders.find(o=>o.code===code); x.pay=val; if(val==='paid-online'&&x.status==='placed')x.status='confirmed'; toast('Payment updated: '+PAY_LABEL[val]); render(); }
+function cancelOrder(code){
+  const x = orders.find(o=>o.code===code); const d = byId(x.dropId);
+  x.items.forEach(li=>{ d.items.find(i=>i.id===li.itemId).sold -= li.qty; });
+  x.status='cancelled'; if(x.pay==='paid-online') x.pay='refunded';
+  toast(`Order ${code} cancelled — portions back on sale`); render();
+}
+function opSettle(){
+  return drops.map(d=>{
+    const chef = chefOf(d);
+    const os = orders.filter(x=>x.dropId===d.id);
+    const ok = os.filter(x=>x.status!=='cancelled');
+    const rev = ok.reduce((t,x)=>t+orderTotal(x),0);
+    const cash = ok.filter(x=>x.pay==='cash-collected').reduce((t,x)=>t+orderTotal(x),0);
+    const online = ok.filter(x=>x.pay==='paid-online').reduce((t,x)=>t+orderTotal(x),0);
+    const out = ok.filter(x=>['cash-due','awaiting'].includes(x.pay)).reduce((t,x)=>t+orderTotal(x),0);
+    const refunded = os.filter(x=>x.pay==='refunded').reduce((t,x)=>t+orderTotal(x),0);
+    const noshows = os.filter(x=>x.status==='no-show').length;
+    return `<div class="panel reveal"><h3>${esc(d.title)} <span class="count">${esc(chef.name)} · ${fmtDateShort(d.date)} · ${ok.length} orders</span></h3>
+      <div class="settle-grid">
+        <div class="settle-cell"><small>Total revenue</small><b>${EC(rev)}</b></div>
+        <div class="settle-cell"><small>Cash collected</small><b>${EC(cash)}</b></div>
+        <div class="settle-cell"><small>Paid online</small><b>${EC(online)}</b></div>
+        <div class="settle-cell"><small>Outstanding</small><b style="color:${out?'var(--flame)':'inherit'}">${EC(out)}</b></div>
+        <div class="settle-cell"><small>Refunded</small><b>${EC(refunded)}</b></div>
+        <div class="settle-cell"><small>Cancelled</small><b>${os.length-ok.length}</b></div>
+        <div class="settle-cell"><small>No-shows</small><b style="color:${noshows?'var(--flame)':'inherit'}">${noshows}</b></div>
+        <div class="settle-cell"><small>Wadadli Table (10%)</small><b>${EC2(ok.reduce((t,x)=>t+computeSplit(x).platform,0))}</b></div>
+        <div class="settle-cell"><small>Runner commissions</small><b>${EC2(ok.reduce((t,x)=>t+computeSplit(x).runner,0))}</b></div>
+        <div class="settle-cell" style="background:var(--leaf);border-color:var(--leaf)"><small style="color:rgba(247,239,217,.6)">Chef receives</small><b style="color:var(--mango)">${EC2(ok.reduce((t,x)=>t+computeSplit(x).chef,0))}</b></div>
+      </div>
+      <p class="note-soft">Founding chefs pay 5% for the first eight weeks — shown here at the standard 1-in-10. Runner cuts apply only to plates a runner sold.</p>
+    </div>`;
+  }).join('');
+}
+/* manual order modal */
+function openManualOrder(){
+  const live = drops.filter(d=>canOrder(d));
+  if(!live.length){ toast('No drops currently taking orders'); return; }
+  openModal(`<h3>Manual order</h3>
+    <p style="font-size:.86rem;color:var(--ink-60);margin:-8px 0 16px">For customers ordering by WhatsApp or phone. Behaves exactly like an online order — portions come off availability immediately.</p>
+    <div class="field"><label>Food drop</label><select id="mo-drop" onchange="moItems()">${live.map(d=>`<option value="${d.id}">${esc(d.title)} — ${fmtDateShort(d.date)}</option>`).join('')}</select></div>
+    <div id="mo-items"></div>
+    <div class="field"><label>Customer name</label><input type="text" id="mo-name" placeholder="Name"></div>
+    <div class="field"><label>WhatsApp number</label><input type="tel" id="mo-phone" placeholder="+1 268 …"></div>
+    <div class="field"><label>Pickup window</label><select id="mo-win"></select></div>
+    <div class="field"><label>Payment</label><select id="mo-pay">
+      <option value="cash-due">Cash at pickup</option><option value="paid-online">Already paid online</option><option value="awaiting">Awaiting payment</option></select></div>
+    <button class="btn btn-mango btn-block" onclick="saveManualOrder()">Create order</button>`);
+  moItems();
+}
+function moItems(){
+  const d = byId(document.getElementById('mo-drop').value);
+  document.getElementById('mo-items').innerHTML = `<div class="field"><label>Dishes</label>${
+    d.items.map(it=>`<div class="drop-admin-row" style="padding:9px 0">
+      <div class="t"><b>${esc(it.name)}</b><small>${EC(it.price)} · ${remaining(it)} left</small></div>
+      <div class="qty-edit"><button onclick="moBump('${it.id}',-1)">−</button><span class="v" id="mo-q-${it.id}" data-q="0">0</span><button onclick="moBump('${it.id}',1)">＋</button></div>
+    </div>`).join('')}</div>`;
+  document.getElementById('mo-win').innerHTML = d.pickup.windows.map(w=>`<option>${esc(w)}</option>`).join('');
+}
+function moBump(itemId,delta){
+  const d = byId(document.getElementById('mo-drop').value);
+  const it = d.items.find(i=>i.id===itemId);
+  const el = document.getElementById('mo-q-'+itemId);
+  let q = Math.min(Math.max(0, (+el.dataset.q)+delta), remaining(it));
+  el.dataset.q=q; el.textContent=q;
+}
+function saveManualOrder(){
+  const d = byId(document.getElementById('mo-drop').value);
+  const name = document.getElementById('mo-name').value.trim();
+  const phone = document.getElementById('mo-phone').value.trim();
+  const pairs = d.items.map(it=>[it.id, +document.getElementById('mo-q-'+it.id).dataset.q]).filter(([,q])=>q>0);
+  if(!name || !phone){ toast('Name and number first'); return; }
+  if(!pairs.length){ toast('Add at least one dish'); return; }
+  for(const [id,q] of pairs){ const it=d.items.find(i=>i.id===id); if(q>remaining(it)){ toast(`Only ${remaining(it)} of “${it.name}” left`); return; } }
+  pairs.forEach(([id,q])=>{ d.items.find(i=>i.id===id).sold+=q; });
+  const pay = document.getElementById('mo-pay').value;
+  const ord = o(d.id, name, phone, pairs, document.getElementById('mo-win').value, pay==='paid-online'?'online':'pickup', pay, pay==='awaiting'?'placed':'confirmed', 'manual', Date.now());
+  orders.push(ord);
+  closeModal(); toast(`Order ${ord.code} created for ${name.split(' ')[0]}`); render();
+}
+
+/* =====================================================
+   V3: RUNNER VIEW · OPERATOR RUNNERS · PRICE HELPER
+   ===================================================== */
+const EC2 = n => 'EC$' + n.toLocaleString('en-US',{minimumFractionDigits: n%1?2:0, maximumFractionDigits:2});
+
+function viewRunner(){
+  const r = runnerById('keisha');
+  const tier = TIERS[r.tier];
+  const myDrops = drops.filter(d=>r.drops.includes(d.id) && !d.completed);
+  const earned = runnerEarned(r.id), pending = runnerPending(r.id);
+  const toCaptain = Math.max(0, 8 - r.cleanDrops);
+  return `<div class="wrap-wide dash">
+    <div class="dash-head reveal">
+      <div><div class="eyebrow">Good afternoon, ${esc(r.name.split(' ')[0])}</div>
+        <h1>Your spot: ${esc(r.spot.name.split(' — ')[0])}</h1>
+        <div class="sub">${esc(r.spot.window)} · ${esc(r.spot.area)} · vouched by ${esc(chefs.find(c=>c.id===r.vouchedBy).name.split(' ')[0])}</div></div>
+      <span class="tier-chip t${r.tier}">${tier.n} · ${tier.cap} plates/drop</span>
+    </div>
+    <div class="stat-grid" style="grid-template-columns:repeat(2,1fr)">
+      <div class="stat accent reveal"><small>This week — yours</small><b>${EC2(earned)}</b><small style="color:rgba(247,239,217,.5);text-transform:none;letter-spacing:0;font-size:.72rem">+ ${EC2(pending)} coming when handed over</small></div>
+      <div class="stat reveal"><small>Earned, lifetime</small><b>${EC2(r.lifetime/100 + earned)}</b><small style="text-transform:none;letter-spacing:0;font-size:.72rem;color:var(--ink-40)">${r.cleanDrops} clean drops · ${toCaptain} to Captain</small></div>
+    </div>
+    ${myDrops.map((d,i)=>{
+      const mine = orders.filter(x=>x.runnerId===r.id && x.dropId===d.id && x.status!=='cancelled');
+      const plates = runnerPlates(r.id, d.id);
+      if(i===0) return `<div class="panel reveal"><h3>🧾 ${esc(d.title)} <span class="count">${plates} of ${tier.cap} plates · pickup ${fmtDateShort(d.date)}</span></h3>
+        ${mine.length? mine.map(x=>runnerRow(d,x)).join('') : '<div class="empty">No orders yet — share your link below.</div>'}
+      </div>`;
+      return `<details class="acc reveal"><summary>🧾 ${esc(d.title)}<span class="sum-sub">${mine.length? mine.length+' order'+(mine.length===1?'':'s')+' · '+plates+' plates' : 'no orders yet'}</span><span class="chev">▾</span></summary>
+        <div class="acc-body">${mine.length? mine.map(x=>runnerRow(d,x)).join('') : '<div class="empty">No orders yet — share your link below.</div>'}</div>
+      </details>`;
+    }).join('')}
+    <div class="panel reveal"><h3>📣 Share your spot</h3>
+      <div class="share-blurb" id="blurb">${esc(shareBlurb(r))}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-sm btn-mango" onclick="copyBlurb()">Copy for WhatsApp</button>
+        <button class="btn btn-sm btn-ghost" onclick="S.via='${r.id}';setRoleSilent('customer');go('drop','${myDrops[0]?myDrops[0].id:'dee-fri'}')">Preview my link</button>
+      </div>
+      <p class="note-soft">Anyone ordering through your link pays online and collects from you — you never touch money, only food.</p>
+    </div>
+  </div>`;
+}
+function runnerRow(d, x){
+  const itemsTxt = x.items.map(li=>{ const it=d.items.find(i=>i.id===li.itemId); return `${li.qty}× ${it.name.split('&')[0].split('(')[0].trim()}`; }).join(', ');
+  const done = ['collected','no-show'].includes(x.status);
+  const cut = computeSplit(x).runner;
+  return `<div class="pick-row">
+    <div class="who"><b>${esc(x.name)}</b><div class="mono">${x.code}</div></div>
+    <div class="items">${esc(itemsTxt)} · <b class="mono">${EC(orderTotal(x))}</b> · <span class="mono" style="color:var(--mango-deep)">your cut ${EC2(cut)}</span></div>
+    <span class="chip ${PAY_CHIP[x.pay]}">${PAY_LABEL[x.pay]}</span>
+    ${done? `<span class="chip ${ST_CHIP[x.status]}">${ST_LABEL[x.status]}</span>`
+      : `<div class="row-actions">
+          <button class="mini-btn go" onclick="runnerHandover('${x.code}')">✓ Handed over</button>
+          <button class="mini-btn warn" onclick="toast('Flagged for the operator — they\\'ll call you')">Flag</button>
+        </div>`}
+  </div>`;
+}
+function shareBlurb(r){
+  const d = drops.find(x=>r.drops.includes(x.id) && canOrder(x));
+  if(!d) return 'No live drop right now — check back soon.';
+  const chef = chefOf(d);
+  return `${chef.name.split(' ')[0]}\u2019s ${d.title.split("'s ")[1]||d.title} this ${fmtDateShort(d.date).split(',')[0]} 🍛 Order by ${fmtDateShort(d.deadline)} — collect from me at ${r.spot.name.split(' — ')[0]}, ${r.spot.window}. Pay online, easy. ${runnerRemaining(r.id,d.id)} plates left via me!`;
+}
+function copyBlurb(){
+  const t = document.getElementById('blurb').textContent;
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(()=>toast('Copied — paste it in the group chat')); }
+  else toast('Long-press the text to copy');
+}
+function runnerHandover(code){
+  const x = orders.find(o=>o.code===code); if(!x) return;
+  x.status = 'collected';
+  const cut = computeSplit(x).runner;
+  toast(`${x.name.split(' ')[0]} sorted ✓ — ${EC2(cut)} earned`);
+  render();
+}
+function setRoleSilent(role){
+  S.role = role;
+  document.querySelectorAll('.demo-pill button').forEach(b=>b.classList.toggle('on', b.dataset.role===role));
+}
+function opRunners(){
+  return `<div class="panel reveal"><h3>Runner roster <span class="count">${RUNNERS.length} active · caps enforced per drop</span></h3>
+    ${RUNNERS.map(r=>{
+      const tier = TIERS[r.tier];
+      const live = drops.filter(d=>r.drops.includes(d.id) && !d.completed);
+      const owed = runnerEarned(r.id);
+      return `<div class="pick-row">
+        ${avatarHTML({hue:r.hue, initials:r.initials})}
+        <div class="who"><b>${esc(r.name)}</b> <span class="tier-chip t${r.tier}">${tier.n}</span>
+          <div class="mono">${esc(r.phone)} · vouched by ${esc(chefs.find(c=>c.id===r.vouchedBy).name.split(' ')[0])}</div>
+          <div class="mono" style="font-size:.7rem;color:var(--ink-40)">${esc(r.spot.name)} · ${esc(r.spot.window)}</div></div>
+        <div class="items">${live.map(d=>`${esc(d.title.split("'s ")[1]||d.title)}: <b class="mono">${runnerPlates(r.id,d.id)}/${tier.cap}</b>`).join(' · ')}</div>
+        <div><div class="earn-big">${EC2(owed)}</div><small style="display:block;text-align:right;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-40)">owed this week</small></div>
+      </div>`;
+    }).join('')}
+    <p class="note-soft">Clean drops move runners up the ladder (New 10 → Proven 25 → Captain 50). Commissions pay out in the weekly run.</p>
+  </div>`;
+}
+
+/* ---------- Kitchen Helper: pricing calculator ---------- */
+function openPriceHelper(){
+  openModal(`<h3>🧮 Price helper</h3>
+    <p style="font-size:.86rem;color:var(--ink-60);margin:-8px 0 14px">Tell it what the batch costs — it shows what to charge and what you keep.</p>
+    <div class="mode-pill"><button id="pm-f" class="on" onclick="setPriceMode('f')">Suggest my price</button><button id="pm-r" onclick="setPriceMode('r')">I know my take-home</button></div>
+    <div class="calc-grid">
+      <div class="field"><label>Market spend (batch)</label><input type="tel" inputmode="decimal" id="ph-ing" value="540" oninput="calcPrice()"></div>
+      <div class="field"><label>Portions in batch</label><input type="tel" inputmode="numeric" id="ph-por" value="30" oninput="calcPrice()"></div>
+      <div class="field"><label>Packaging / plate</label><input type="tel" inputmode="decimal" id="ph-pack" value="2" oninput="calcPrice()"></div>
+      <div class="field"><label>Gas & extras (batch)</label><input type="tel" inputmode="decimal" id="ph-gas" value="10" oninput="calcPrice()"></div>
+      <div class="field" id="ph-margin-w"><label>Profit you want (%)</label><input type="tel" inputmode="numeric" id="ph-margin" value="25" oninput="calcPrice()"></div>
+      <div class="field" id="ph-take-w" style="display:none"><label>Take-home / plate (EC$)</label><input type="tel" inputmode="decimal" id="ph-take" value="15" oninput="calcPrice()"></div>
+    </div>
+    <div id="ph-out"></div>`);
+  S.priceMode='f'; calcPrice();
+}
+function setPriceMode(m){
+  S.priceMode=m;
+  document.getElementById('pm-f').classList.toggle('on', m==='f');
+  document.getElementById('pm-r').classList.toggle('on', m==='r');
+  document.getElementById('ph-margin-w').style.display = m==='f'?'':'none';
+  document.getElementById('ph-take-w').style.display = m==='r'?'':'none';
+  calcPrice();
+}
+function priceMaths(inp){
+  const cost = inp.ing/inp.por + inp.pack + inp.gas/inp.por;
+  let price;
+  if(inp.mode==='r'){ price = (cost + inp.take) / (1 - PLATFORM_RATE); }
+  else { price = cost / (1 - PLATFORM_RATE - inp.margin/100); }
+  price = Math.ceil(price/5)*5;
+  const platform = price*PLATFORM_RATE;
+  const keep = price - platform - cost;
+  return { cost, price, platform, keep, keepPct: keep/price, runnerKeep: keep - price*RUNNER_RATE };
+}
+function calcPrice(){
+  const v = id => parseFloat(document.getElementById(id).value)||0;
+  const inp = { ing:v('ph-ing'), por:Math.max(1,v('ph-por')), pack:v('ph-pack'), gas:v('ph-gas'),
+    margin:v('ph-margin'), take:v('ph-take'), mode:S.priceMode };
+  if(inp.mode==='f' && inp.margin/100 + PLATFORM_RATE >= 0.95){ document.getElementById('ph-out').innerHTML='<div class="calc-warn">That profit number doesn\u2019t leave room for the food itself — try something under 80%.</div>'; return; }
+  const m = priceMaths(inp);
+  const segs = [
+    ['Ingredients & gas', inp.ing/inp.por + inp.gas/inp.por, '#64755F'],
+    ['Packaging', inp.pack, '#B8B29A'],
+    ['Wadadli Table (10%)', m.platform, '#D98A06'],
+    ['You keep', m.keep, '#16402B']
+  ];
+  document.getElementById('ph-out').innerHTML = `
+    <div style="display:flex;align-items:baseline;gap:12px;margin-top:6px"><span class="calc-price">${EC(m.price)}</span><span style="font-size:.82rem;color:var(--ink-60)">a plate — rounded to clean money</span></div>
+    <div class="calc-bar">${segs.map(([n,val,c])=>`<div style="width:${Math.max(2,val/m.price*100)}%;background:${c}" title="${n}"></div>`).join('')}</div>
+    ${segs.map(([n,val,c])=>`<div class="calc-row"><span><span class="sw" style="background:${c}"></span>${n}</span><span class="mono ${n==='You keep'?'calc-keep':''}">${EC2(Math.round(val*100)/100)}</span></div>`).join('')}
+    <div class="calc-row"><span>🤝 If a runner sells it, you keep</span><span class="mono">${EC2(Math.round(m.runnerKeep*100)/100)}</span></div>
+    <div class="calc-row"><span>Your profit share</span><span class="mono calc-keep">${Math.round(m.keepPct*100)}%</span></div>
+    ${m.keepPct < 0.15 ? '<div class="calc-warn">Under 15% profit — one spoiled pot and you\u2019d be working for free. Raise the price or trim the batch cost.</div>':''}
+    <p class="note-soft">Founding chefs pay 5%, not 10%, for the first eight weeks — so you\u2019ll keep a little more than this to start.</p>`;
+}
+
+/* =====================================================
+   ROUTER, ROLES, MOTION
+   ===================================================== */
+const VIEWS = { home:viewHome, drop:viewDrop, checkout:viewCheckout, confirm:viewConfirm, status:viewStatus, chef:viewChef, operator:viewOperator, runner:viewRunner };
+function go(name, arg){
+  S.viewName = name; S.viewArg = arg;
+  render();
+  window.scrollTo({top:0, behavior:'instant'});
+}
+function setRole(role){
+  S.role = role;
+  document.querySelectorAll('.demo-pill button').forEach(b=>b.classList.toggle('on', b.dataset.role===role));
+  go(role==='customer'?'home':role);
+}
+function renderHeader(){
+  const a = document.getElementById('hdrActions');
+  if(S.role==='chef') a.innerHTML = `<span class="role-tag">Chef · Dee</span>`;
+  else if(S.role==='runner') a.innerHTML = `<span class="role-tag">Runner · Keisha</span>`;
+  else if(S.role==='operator') a.innerHTML = `<span class="role-tag">Operator</span>`;
+  else a.innerHTML = `<button class="hdr-link" onclick="go('status')">Find my order</button>`;
+}
+function render(){
+  renderHeader();
+  const fn = VIEWS[S.viewName] || viewHome;
+  document.getElementById('view').innerHTML = fn(S.viewArg);
+  document.getElementById('view').querySelectorAll('[data-go]').forEach(el=>{
+    const h = ()=>go(el.dataset.go, el.dataset.arg);
+    el.addEventListener('click', h);
+    el.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); h(); } });
+  });
+  refreshOrderbar();
+  if(S.viewName==='checkout'){ updatePayOptions(); gateCheckout(); }
+  animateIn();
+  if(S.viewName==='home') initFireflies();
+}
+/* live countdowns + auto-close */
+setInterval(()=>{
+  let expired = false;
+  document.querySelectorAll('[data-deadline]').forEach(el=>{
+    const cd = countdown(+el.dataset.deadline);
+    if(cd) el.textContent = cd; else expired = true;
+  });
+  if(expired) render(); /* ordering closes automatically */
+}, 1000);
+
+/* ---------- GSAP motion ---------- */
+function animateIn(){
+  if(!window.gsap || reduceMotion){
+    document.querySelectorAll('.reveal,.anim-h').forEach(e=>e.style.opacity=1);
+    document.querySelectorAll('.meter .fill').forEach(f=>f.style.width=f.dataset.fill+'%');
+    document.querySelectorAll('[data-count]').forEach(el=>{ el.textContent=(el.dataset.prefix||'')+(+el.dataset.count).toLocaleString(); });
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.getAll().forEach(t=>t.kill());
+  /* hero load sequence */
+  const heads = document.querySelectorAll('.anim-h');
+  if(heads.length) gsap.fromTo(heads, {y:34, opacity:0}, {y:0, opacity:1, duration:.9, stagger:.09, ease:'power3.out'});
+  /* scroll reveals */
+  document.querySelectorAll('.reveal').forEach(el=>{
+    gsap.fromTo(el, {y:28, opacity:0}, {y:0, opacity:1, duration:.7, ease:'power2.out',
+      scrollTrigger:{trigger:el, start:'top 92%'}});
+  });
+  /* meters */
+  document.querySelectorAll('.meter .fill').forEach(f=>{
+    gsap.to(f, {width:f.dataset.fill+'%', duration:1.1, ease:'power3.out',
+      scrollTrigger:{trigger:f, start:'top 95%'}});
+  });
+  /* number roll-ups */
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const target = +el.dataset.count, pre = el.dataset.prefix||'';
+    const obj = {v:0};
+    gsap.to(obj, {v:target, duration:1.2, ease:'power2.out',
+      scrollTrigger:{trigger:el, start:'top 95%'},
+      onUpdate:()=>{ el.textContent = pre + Math.round(obj.v).toLocaleString(); }});
+  });
+}
+
+/* ---------- three.js dusk fireflies (hero only) ---------- */
+let fireflyState = null;
+function initFireflies(){
+  const canvas = document.getElementById('fireflies');
+  if(!canvas || !window.THREE || reduceMotion) return;
+  if(fireflyState){ cancelAnimationFrame(fireflyState.raf); }
+  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:false});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, 2, .1, 100);
+  camera.position.z = 14;
+  const N = 90, pos = new Float32Array(N*3), seeds = [];
+  for(let i=0;i<N;i++){
+    pos[i*3] = (Math.random()-.5)*30; pos[i*3+1] = (Math.random()-.5)*16; pos[i*3+2] = (Math.random()-.5)*8;
+    seeds.push({s:.2+Math.random()*.8, p:Math.random()*Math.PI*2});
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos,3));
+  /* soft round sprite */
+  const cv = document.createElement('canvas'); cv.width=cv.height=64;
+  const g = cv.getContext('2d').createRadialGradient(32,32,0,32,32,32);
+  g.addColorStop(0,'rgba(255,196,84,1)'); g.addColorStop(.4,'rgba(255,180,46,.55)'); g.addColorStop(1,'rgba(255,180,46,0)');
+  const ctx = cv.getContext('2d'); ctx.fillStyle=g; ctx.fillRect(0,0,64,64);
+  const mat = new THREE.PointsMaterial({size:.5, map:new THREE.CanvasTexture(cv), transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, opacity:.8});
+  const points = new THREE.Points(geo, mat);
+  scene.add(points);
+  function resize(){
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if(canvas.width!==w||canvas.height!==h){ renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+  }
+  let t0 = performance.now();
+  function frame(t){
+    if(!document.getElementById('fireflies')){ return; } /* view changed */
+    fireflyState.raf = requestAnimationFrame(frame);
+    if(document.hidden) return;
+    resize();
+    const dt = (t-t0)/1000; t0=t;
+    const arr = geo.attributes.position.array;
+    for(let i=0;i<N;i++){
+      const sd = seeds[i];
+      arr[i*3+1] += dt*.35*sd.s;                       /* drift up like sparks */
+      arr[i*3]   += Math.sin(t/1400 + sd.p)*dt*.6;     /* lazy sway */
+      if(arr[i*3+1] > 9) arr[i*3+1] = -9;
+    }
+    geo.attributes.position.needsUpdate = true;
+    mat.opacity = .55 + Math.sin(t/900)*.2;
+    renderer.render(scene, camera);
+  }
+  fireflyState = { raf: requestAnimationFrame(frame) };
+}
+
+/* boot */
+render();
+</script>
+</body>
+</html>
